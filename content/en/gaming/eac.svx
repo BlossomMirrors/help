@@ -1,17 +1,17 @@
 ---
-title: Fortnite
+title: Easy Anti-Cheat
 description: Get Fortnite and other Easy Anti-Cheat games running on BlossomOS.
 icon: gamepad-2
 order: 8
 image: /covers/games.jpg
 ---
-# Fortnite
+# Easy Anti-Cheat
 
-Fortnite uses Easy Anti-Cheat, which only lets the game start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key.
+Fortnite and other games with Easy Anti-Cheat only start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key. This guide uses Fortnite as the example.
 
 > [!IMPORTANT]
 > **Until the next release, you'll need to switch images**
-> The images with the Universal Blue kernel are currently only available as development builds. Until they're released, you'll need to switch to one manually with `bootc switch` (see below). After the release, you'll get them through the normal updates.
+> The images with the Universal Blue kernel are currently only available as development builds. Until they're released, you'll need to switch to one manually (see below). After the release, you'll get them through the normal updates.
 
 ## Before you start
 
@@ -33,11 +33,13 @@ Open a terminal and pick the command for your graphics card:
 
 ```sh
 # AMD or Intel graphics
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
 
 # NVIDIA RTX 20 series or newer, GTX 16 series
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
 ```
+
+Use `blossomos-integrity switch`, not `bootc switch` or `rpm-ostree rebase`. It checks the image's signature and keeps your system on a signature-verified image. With a plain `bootc switch`, your system tracks an unverified image instead: integrity mode refuses to boot it, and the licensing check can't verify your computer.
 
 > [!WARNING]
 > **These are development builds**
@@ -97,10 +99,10 @@ Once the new images are released, switch back to the regular image, again with t
 
 ```sh
 # AMD or Intel graphics
-sudo bootc switch registry.blossomos.org/blossom/image:main
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main
 
 # NVIDIA RTX 20 series or newer, GTX 16 series
-sudo bootc switch registry.blossomos.org/blossom/image:main-nvidia
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main-nvidia
 ```
 
 The Universal Blue key stays enrolled, so you don't need to do steps 2 and 3 again.
@@ -111,6 +113,13 @@ The Universal Blue key stays enrolled, so you don't need to do steps 2 and 3 aga
 <summary>My PC doesn't start after the switch</summary>
 
 The Universal Blue key isn't enrolled yet. Restart, and in the boot menu, choose the previous entry to start your old image. Then do [step 2](#2-enroll-the-universal-blue-key) and reboot again.
+
+</details>
+
+<details>
+<summary>"BlossomOS integrity mode is on, and the system about to boot is not an unmodified, signature-verified BlossomOS image"</summary>
+
+You switched with `bootc switch` or `rpm-ostree rebase`, so the new image isn't signature-verified. Start your previous image from the boot menu, then switch again with `sudo blossomos-integrity switch` and the command for your graphics card from [step 1](#1-switch-to-the-new-image).
 
 </details>
 

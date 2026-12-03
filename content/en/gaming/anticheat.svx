@@ -60,7 +60,7 @@ Both support Linux natively. According to Epic's own documentation, enabling Lin
 > **It is a deliberate choice not to support Linux**
 > Some developers have enabled this and their games work fine on Linux. Others haven't, not because it is technically difficult, but because they don't consider Linux a priority, don't want to support an additional platform, or believe Linux is less secure for anti-cheat purposes.
 
-- **[Fortnite](/help/gaming/fortnite)** - Fortnite uses EasyAntiCheat with extra security requirements. This guide sets up BlossomOS for it.
+- **[Easy Anti-Cheat](/help/gaming/eac)** - Fortnite and other EasyAntiCheat games have extra security requirements. This guide sets up BlossomOS for them.
 - **[EasyAntiCheat: Linux, Wine and Proton Support](https://dev.epicgames.com/docs/epic-online-services/trust-and-safety/anti-cheat-interfaces/anti-cheat-interfaces#linux-wine-and-proton-support)** - Epic's official documentation explaining what developers need to do to enable Linux support for EasyAntiCheat.
 
 ### Kernel-level anti-cheat
@@ -73,7 +73,7 @@ Both support Linux natively. According to Epic's own documentation, enabling Lin
 
 | Anti-Cheat | Used by | Linux support |
 |---|---|---|
-| [EasyAntiCheat](https://easy.ac) | [Fortnite](/help/gaming/fortnite), Apex Legends, Rust, Dead by Daylight, many others | Opt-in per game. Works when developer enables it |
+| [EasyAntiCheat](/help/gaming/eac) | [Fortnite](/help/gaming/eac), Apex Legends, Rust, Dead by Daylight, many others | Opt-in per game. Works when developer enables it |
 | [BattlEye](https://www.battleye.com) | PUBG, Rainbow Six Siege, DayZ, others | Opt-in per game. Works when developer enables it |
 | [Vanguard](https://playvalorant.com) | Valorant, League of Legends | No. Kernel-level Windows driver |
 | [Ricochet](https://www.callofduty.com) | Call of Duty series | No. Kernel-level Windows driver |
