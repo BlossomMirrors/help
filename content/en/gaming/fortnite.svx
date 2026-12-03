@@ -1,0 +1,143 @@
+---
+title: Fortnite
+description: Get Fortnite and other Easy Anti-Cheat games running on BlossomOS.
+icon: gamepad-2
+order: 8
+image: /covers/games.jpg
+---
+# Fortnite
+
+Fortnite uses Easy Anti-Cheat, which only lets the game start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key.
+
+> [!IMPORTANT]
+> **Until the next release, you'll need to switch images**
+> The images with the Universal Blue kernel are currently only available as development builds. Until they're released, you'll need to switch to one manually with `bootc switch` (see below). After the release, you'll get them through the normal updates.
+
+## Before you start
+
+- **Secure Boot** must be turned on in your firmware settings.
+- **TPM 2.0** must be turned on (fTPM on AMD, PTT on Intel).
+- **IOMMU** must be turned on (AMD-Vi on AMD, VT-d on Intel).
+
+> [!NOTE]
+> **On a Mac?**
+> Macs use the BlossomOS kernel for keyboard, Touch Bar and WiFi support. Easy Anti-Cheat doesn't accept it, so Fortnite won't run on a Mac.
+
+> [!WARNING]
+> **Older NVIDIA cards (GTX 900 and GTX 10 series)**
+> Universal Blue has no driver for these cards, so BlossomOS builds it and signs it with its own key. Easy Anti-Cheat may refuse that, so Fortnite might not start with these cards.
+
+## 1. Switch to the new image
+
+Open a terminal and pick the command for your graphics card:
+
+```sh
+# AMD or Intel graphics
+sudo bootc switch registry.blossomos.org/blossom/image-dev:latest
+
+# NVIDIA RTX 20 series or newer, GTX 16 series
+sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia
+
+# Older NVIDIA cards (GTX 900 and GTX 10 series)
+sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia-legacy
+```
+
+> [!WARNING]
+> **These are development builds**
+> `latest` images are built from packages that are still in development. Switch back to the regular image once the release is out (see [After the release](#after-the-release)).
+
+## 2. Enroll the Universal Blue key
+
+The Universal Blue kernel and its drivers are signed with Universal Blue's key. Your PC only starts the kernel once you've enrolled that key, so do this **before** you reboot:
+
+```sh
+curl -fLo /tmp/akmods-ublue.der https://github.com/ublue-os/akmods/raw/refs/heads/main/certs/public_key.der
+sudo mokutil --import /tmp/akmods-ublue.der
+```
+
+`mokutil` asks for a password twice. Enter `blossomos`. You only need it once, in the next step.
+
+## 3. Reboot and confirm the key
+
+Reboot. A blue screen called **MOK manager** appears:
+
+1. Choose **Enroll MOK**.
+2. Choose **Continue**, then **Yes**.
+3. Enter the password `blossomos`.
+4. Choose **Reboot**.
+
+Your PC now starts the new image.
+
+## 4. Check your system
+
+Open a terminal and run:
+
+```sh
+adjust anticheat eac-check
+```
+
+It goes through every Easy Anti-Cheat requirement and tells you how to fix the ones that fail. Two of them are kernel settings that are off by default:
+
+```sh
+adjust grub add-karg lockdown=integrity
+adjust grub add-karg sysctl.kernel.kexec_load_disabled=1
+```
+
+Reboot after adding them, and run the check again until everything passes.
+
+## 5. Install Fortnite
+
+Install Fortnite from your Epic Games library in the [Heroic Games Launcher](/help/gaming/heroic) and start it from there.
+
+<OpenInArc id="com.heroicgameslauncher.hgl" />
+
+## After the release
+
+Once the new images are released, switch back to the regular image, again with the command for your graphics card:
+
+```sh
+# AMD or Intel graphics
+sudo bootc switch registry.blossomos.org/blossom/image:main
+
+# NVIDIA RTX 20 series or newer, GTX 16 series
+sudo bootc switch registry.blossomos.org/blossom/image:main-nvidia
+
+# Older NVIDIA cards (GTX 900 and GTX 10 series)
+sudo bootc switch registry.blossomos.org/blossom/image:main-nvidia-legacy
+```
+
+The Universal Blue key stays enrolled, so you don't need to do steps 2 and 3 again.
+
+## Troubleshooting
+
+<details>
+<summary>My PC doesn't start after the switch</summary>
+
+The Universal Blue key isn't enrolled yet. Restart, and in the boot menu, choose the previous entry to start your old image. Then do [step 2](#2-enroll-the-universal-blue-key) and reboot again.
+
+</details>
+
+<details>
+<summary>The MOK manager didn't appear</summary>
+
+The key wasn't queued for enrollment. Start your old image from the boot menu if needed, and do [step 2](#2-enroll-the-universal-blue-key) again.
+
+</details>
+
+<details>
+<summary>"Unsigned kernel module loaded"</summary>
+
+A driver's key isn't enrolled. On most PCs that's the Universal Blue key: run `adjust secureboot enroll-ublue`, reboot, and confirm it in the MOK manager with the password `universalblue`. With an older NVIDIA card, the driver is signed with the BlossomOS key: run `adjust secureboot enroll-mok` and confirm it with the password `blossomos`.
+
+</details>
+
+<details>
+<summary>Fortnite still doesn't start</summary>
+
+Run `adjust anticheat eac-check` again and fix everything it reports. Fortnite only starts when every check passes.
+
+</details>
+
+## More on anti-cheat
+
+- **[Compatibility & Anti-Cheat](/help/gaming/anticheat)** - How anti-cheat works on BlossomOS and which games support it.

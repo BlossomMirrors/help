@@ -17,6 +17,7 @@ BlossomOS makes gaming on Linux easy. All launchers are available in Arc Store.
 - **[Genshin & Hoyoverse 3rd Party Launchers](/help/gaming/hoyoplay)** - Run Genshin Impact, Honkai Star Rail, Zenless Zone Zero and Honkai Impact 3rd on BlossomOS.
 - **[Roblox](/help/gaming/roblox)** - Roblox on BlossomOS.
 - **[Beat Saber & BSManager](/help/gaming/beat-saber)** - Play Beat Saber with mods in VR.
+- **[Fortnite](/help/gaming/fortnite)** - Get Fortnite and other Easy Anti-Cheat games running.
 - **[Compatibility & Anti-Cheat](/help/gaming/anticheat)** - Check game compatibility, ProtonDB ratings explained, and a breakdown of every major anti-cheat system.
 
 ## Game Storage
