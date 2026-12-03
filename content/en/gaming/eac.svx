@@ -75,11 +75,13 @@ Open a terminal and run:
 adjust anticheat eac-check
 ```
 
-It goes through every Easy Anti-Cheat requirement and tells you how to fix the ones that fail. Two of them are kernel settings that are off by default:
+It goes through every Easy Anti-Cheat requirement and tells you how to fix the ones that fail. Four of them are kernel settings that are off by default:
 
 ```sh
 adjust grub add-karg lockdown=integrity
 adjust grub add-karg sysctl.kernel.kexec_load_disabled=1
+adjust grub add-karg intel_iommu=on
+adjust grub add-karg iommu.passthrough=0
 ```
 
 Reboot after adding them, and run the check again until everything passes.

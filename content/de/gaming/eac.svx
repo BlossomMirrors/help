@@ -75,11 +75,13 @@ Dein PC startet jetzt das neue Image.
 adjust anticheat eac-check
 ```
 
-Das geht alle Anforderungen von Easy Anti-Cheat durch und sagt dir, wie du die behebst, die fehlschlagen. Zwei davon sind Kernel-Einstellungen, die standardmäßig aus sind:
+Das geht alle Anforderungen von Easy Anti-Cheat durch und sagt dir, wie du die behebst, die fehlschlagen. Vier davon sind Kernel-Einstellungen, die standardmäßig aus sind:
 
 ```sh
 adjust grub add-karg lockdown=integrity
 adjust grub add-karg sysctl.kernel.kexec_load_disabled=1
+adjust grub add-karg intel_iommu=on
+adjust grub add-karg iommu.passthrough=0
 ```
 
 Starte danach neu und führe die Prüfung erneut aus, bis alles passt.
