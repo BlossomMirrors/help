@@ -24,8 +24,8 @@ Fortnite uses Easy Anti-Cheat, which only lets the game start on BlossomOS when 
 > Macs use the BlossomOS kernel for keyboard, Touch Bar and WiFi support. Easy Anti-Cheat doesn't accept it, so Fortnite won't run on a Mac.
 
 > [!WARNING]
-> **Older NVIDIA cards (GTX 900 and GTX 10 series)**
-> Universal Blue has no driver for these cards, so BlossomOS builds it and signs it with its own key. Easy Anti-Cheat may refuse that, so Fortnite might not start with these cards.
+> **Older NVIDIA cards (GTX 900 and GTX 10 series) aren't supported**
+> Universal Blue has no driver for these cards, so BlossomOS builds its own driver module for them. Easy Anti-Cheat doesn't accept custom kernel modules, so Fortnite doesn't run with these cards.
 
 ## 1. Switch to the new image
 
@@ -37,9 +37,6 @@ sudo bootc switch registry.blossomos.org/blossom/image-dev:latest
 
 # NVIDIA RTX 20 series or newer, GTX 16 series
 sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia
-
-# Older NVIDIA cards (GTX 900 and GTX 10 series)
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia-legacy
 ```
 
 > [!WARNING]
@@ -87,9 +84,12 @@ Reboot after adding them, and run the check again until everything passes.
 
 ## 5. Install Fortnite
 
-Install Fortnite from your Epic Games library in the [Heroic Games Launcher](/help/gaming/heroic) and start it from there.
+Run Fortnite through Epic's own launcher, not through [Heroic](/help/gaming/heroic).
 
-<OpenInArc id="com.heroicgameslauncher.hgl" />
+1. Download the Epic Games Launcher AppImage from [Epic's website](https://launcher.epicgames.com/).
+2. Open the AppImage in your file manager. Arc adds it to your app launcher (see [Arc Store](/help/user/arc-store)).
+3. Start the **Epic Games Launcher**, sign in, and install Fortnite from your library.
+4. Start Fortnite from the Epic Games Launcher.
 
 ## After the release
 
@@ -101,9 +101,6 @@ sudo bootc switch registry.blossomos.org/blossom/image:main
 
 # NVIDIA RTX 20 series or newer, GTX 16 series
 sudo bootc switch registry.blossomos.org/blossom/image:main-nvidia
-
-# Older NVIDIA cards (GTX 900 and GTX 10 series)
-sudo bootc switch registry.blossomos.org/blossom/image:main-nvidia-legacy
 ```
 
 The Universal Blue key stays enrolled, so you don't need to do steps 2 and 3 again.
@@ -127,7 +124,7 @@ The key wasn't queued for enrollment. Start your old image from the boot menu if
 <details>
 <summary>"Unsigned kernel module loaded"</summary>
 
-A driver's key isn't enrolled. On most PCs that's the Universal Blue key: run `adjust secureboot enroll-ublue`, reboot, and confirm it in the MOK manager with the password `universalblue`. With an older NVIDIA card, the driver is signed with the BlossomOS key: run `adjust secureboot enroll-mok` and confirm it with the password `blossomos`.
+The Universal Blue key isn't enrolled. Run `adjust secureboot enroll-ublue`, reboot, and confirm it in the MOK manager with the password `universalblue`.
 
 </details>
 
