@@ -140,6 +140,19 @@ Der Universal-Blue-Schlüssel ist nicht registriert. Führe `adjust secureboot e
 </details>
 
 <details>
+<summary>„This game does not recognize a Machine Owner Key (MOK) enrolled on this system“</summary>
+
+Easy Anti-Cheat akzeptiert nur die Schlüssel von Fedora und Universal Blue. Jeder andere registrierte Schlüssel verhindert, dass das Spiel startet, etwa der BlossomOS-Schlüssel, ein VirtualBox-Schlüssel oder ein Schlüssel von selbst gebauten Treibern. `adjust anticheat eac-check` zeigt dir, welche Schlüssel es nicht kennt. Um sie zu entfernen, führe aus:
+
+```sh
+adjust secureboot unenroll-extra
+```
+
+Starte neu. Wähle im MOK Manager **Delete MOK**, dann **Continue** und **Yes**, und gib das Passwort `blossomos` ein.
+
+</details>
+
+<details>
 <summary>Fortnite startet immer noch nicht</summary>
 
 Führe `adjust anticheat eac-check` erneut aus und behebe alles, was es meldet. Fortnite startet erst, wenn jede Prüfung besteht.

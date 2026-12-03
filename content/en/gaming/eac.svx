@@ -140,6 +140,19 @@ The Universal Blue key isn't enrolled. Run `adjust secureboot enroll-ublue`, reb
 </details>
 
 <details>
+<summary>"This game does not recognize a Machine Owner Key (MOK) enrolled on this system"</summary>
+
+Easy Anti-Cheat only accepts Fedora's and Universal Blue's keys. Any other enrolled key stops the game from starting, such as the BlossomOS key, a VirtualBox key, or a key from building your own drivers. `adjust anticheat eac-check` lists the keys it doesn't recognize. To remove them, run:
+
+```sh
+adjust secureboot unenroll-extra
+```
+
+Reboot. In the MOK manager, choose **Delete MOK**, then **Continue** and **Yes**, and enter the password `blossomos`.
+
+</details>
+
+<details>
 <summary>Fortnite still doesn't start</summary>
 
 Run `adjust anticheat eac-check` again and fix everything it reports. Fortnite only starts when every check passes.
