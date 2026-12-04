@@ -1,13 +1,13 @@
 ---
 title: Easy Anti-Cheat
-description: Get Fortnite and other Easy Anti-Cheat games running on BlossomOS.
+description: Get games with Easy Anti-Cheat, such as Fortnite, running on BlossomOS.
 icon: gamepad-2
 order: 8
 image: /covers/games.jpg
 ---
 # Easy Anti-Cheat
 
-Fortnite and other games with Easy Anti-Cheat only start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key. This guide uses Fortnite as the example.
+Games with Easy Anti-Cheat, such as Fortnite, only start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key. We're trying to work with Epic Games to get the BlossomOS kernel signed as well, so games with Easy Anti-Cheat can run on Macs too.
 
 > [!IMPORTANT]
 > **Until the next release, you'll need to switch images**
@@ -22,7 +22,7 @@ Fortnite and other games with Easy Anti-Cheat only start on BlossomOS when your 
 
 > [!NOTE]
 > **On a Mac?**
-> Macs use the BlossomOS kernel for keyboard, Touch Bar and WiFi support. Easy Anti-Cheat doesn't accept it, so Fortnite won't run on a Mac.
+> Macs use the BlossomOS kernel for keyboard, Touch Bar and WiFi support. Easy Anti-Cheat doesn't accept it yet, so games with Easy Anti-Cheat don't run on a Mac for now.
 
 ## 1. Switch to the new image
 
@@ -50,7 +50,7 @@ sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-
 
 > [!WARNING]
 > **Older NVIDIA cards (GTX 900 and GTX 10 series) aren't supported**
-> Universal Blue has no driver for these cards, so BlossomOS builds its own driver module for them. Easy Anti-Cheat doesn't accept custom kernel modules, so Fortnite doesn't run with these cards.
+> Universal Blue has no driver for these cards, so BlossomOS builds its own driver module for them. Easy Anti-Cheat doesn't accept custom kernel modules, so games with Easy Anti-Cheat don't run with these cards.
 
 ## 2. Enroll the Universal Blue key
 
@@ -93,14 +93,14 @@ adjust grub add-karg iommu.passthrough=0
 
 Reboot after adding them, and run the check again until everything passes.
 
-## 5. Install Fortnite
+## 5. Install the game
 
-Run Fortnite through Epic's own launcher, not through [Heroic](/help/gaming/heroic).
+Install the game through the store it's sold in. Games from the Epic Games Store, such as Fortnite, need Epic's own launcher, not [Heroic](/help/gaming/heroic):
 
 1. Download the Epic Games Launcher AppImage from [Epic's website](https://launcher.epicgames.com/).
 2. Open the AppImage in your file manager. Arc adds it to your app launcher (see [Arc Store](/help/user/arc-store)).
-3. Start the **Epic Games Launcher**, sign in, and install Fortnite from your library.
-4. Start Fortnite from the Epic Games Launcher.
+3. Start the **Epic Games Launcher**, sign in, and install the game from your library.
+4. Start the game from the Epic Games Launcher.
 
 ## After the release
 
@@ -171,9 +171,9 @@ On some boards, the firmware's **OS Type** setting is set to **Other OS**. Resta
 </details>
 
 <details>
-<summary>Fortnite still doesn't start</summary>
+<summary>The game still doesn't start</summary>
 
-Run `adjust anticheat eac-check` again and fix everything it reports. Fortnite only starts when every check passes.
+Run `adjust anticheat eac-check` again and fix everything it reports. The game only starts when every check passes.
 
 </details>
 

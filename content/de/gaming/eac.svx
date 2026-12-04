@@ -1,13 +1,13 @@
 ---
 title: Easy Anti-Cheat
-description: Fortnite und andere Spiele mit Easy Anti-Cheat auf BlossomOS zum Laufen bringen.
+description: Spiele mit Easy Anti-Cheat wie Fortnite auf BlossomOS zum Laufen bringen.
 icon: gamepad-2
 order: 8
 image: /covers/games.jpg
 ---
 # Easy Anti-Cheat
 
-Fortnite und andere Spiele mit Easy Anti-Cheat starten auf BlossomOS nur, wenn dein System ein paar Sicherheitsanforderungen erfüllt. Dazu gehört, dass der Kernel und jedes Kernelmodul mit einem Schlüssel signiert sind, dem Epic vertraut. Deshalb nutzen BlossomOS-Images den Universal-Blue-Kernel und die Treiber von Universal Blue, alle mit dem Schlüssel von Universal Blue signiert. Diese Anleitung nimmt Fortnite als Beispiel.
+Spiele mit Easy Anti-Cheat wie Fortnite starten auf BlossomOS nur, wenn dein System ein paar Sicherheitsanforderungen erfüllt. Dazu gehört, dass der Kernel und jedes Kernelmodul mit einem Schlüssel signiert sind, dem Epic vertraut. Deshalb nutzen BlossomOS-Images den Universal-Blue-Kernel und die Treiber von Universal Blue, alle mit dem Schlüssel von Universal Blue signiert. Wir versuchen, mit Epic Games zusammenzuarbeiten, damit auch der BlossomOS-Kernel signiert wird und Spiele mit Easy Anti-Cheat auch auf Macs laufen.
 
 > [!IMPORTANT]
 > **Bis zum nächsten Release musst du das Image wechseln**
@@ -22,7 +22,7 @@ Fortnite und andere Spiele mit Easy Anti-Cheat starten auf BlossomOS nur, wenn d
 
 > [!NOTE]
 > **Auf einem Mac?**
-> Macs nutzen den BlossomOS-Kernel für Tastatur, Touch Bar und WLAN. Easy Anti-Cheat akzeptiert ihn nicht, deshalb läuft Fortnite auf einem Mac nicht.
+> Macs nutzen den BlossomOS-Kernel für Tastatur, Touch Bar und WLAN. Easy Anti-Cheat akzeptiert ihn noch nicht, deshalb laufen Spiele mit Easy Anti-Cheat auf einem Mac vorerst nicht.
 
 ## 1. Zum neuen Image wechseln
 
@@ -50,7 +50,7 @@ sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-
 
 > [!WARNING]
 > **Ältere NVIDIA-Karten (GTX 900 und GTX 10) werden nicht unterstützt**
-> Universal Blue hat keinen Treiber für diese Karten, deshalb baut BlossomOS ein eigenes Treibermodul dafür. Easy Anti-Cheat akzeptiert keine eigenen Kernelmodule, deshalb läuft Fortnite mit diesen Karten nicht.
+> Universal Blue hat keinen Treiber für diese Karten, deshalb baut BlossomOS ein eigenes Treibermodul dafür. Easy Anti-Cheat akzeptiert keine eigenen Kernelmodule, deshalb laufen Spiele mit Easy Anti-Cheat mit diesen Karten nicht.
 
 ## 2. Den Universal-Blue-Schlüssel registrieren
 
@@ -93,14 +93,14 @@ adjust grub add-karg iommu.passthrough=0
 
 Starte danach neu und führe die Prüfung erneut aus, bis alles passt.
 
-## 5. Fortnite installieren
+## 5. Das Spiel installieren
 
-Starte Fortnite über den Launcher von Epic selbst, nicht über [Heroic](/help/gaming/heroic).
+Installiere das Spiel über den Store, in dem es verkauft wird. Spiele aus dem Epic Games Store wie Fortnite brauchen den Launcher von Epic selbst, nicht [Heroic](/help/gaming/heroic):
 
 1. Lade das AppImage des Epic Games Launchers von [Epics Website](https://launcher.epicgames.com/) herunter.
 2. Öffne das AppImage in deinem Dateimanager. Arc fügt es zu deinem App-Launcher hinzu (siehe [Arc Store](/help/user/arc-store)).
-3. Starte den **Epic Games Launcher**, melde dich an und installiere Fortnite aus deiner Bibliothek.
-4. Starte Fortnite über den Epic Games Launcher.
+3. Starte den **Epic Games Launcher**, melde dich an und installiere das Spiel aus deiner Bibliothek.
+4. Starte das Spiel über den Epic Games Launcher.
 
 ## Nach dem Release
 
@@ -171,9 +171,9 @@ Bei manchen Mainboards steht die Firmware-Einstellung **OS Type** auf **Other OS
 </details>
 
 <details>
-<summary>Fortnite startet immer noch nicht</summary>
+<summary>Das Spiel startet immer noch nicht</summary>
 
-Führe `adjust anticheat eac-check` erneut aus und behebe alles, was es meldet. Fortnite startet erst, wenn jede Prüfung besteht.
+Führe `adjust anticheat eac-check` erneut aus und behebe alles, was es meldet. Das Spiel startet erst, wenn jede Prüfung besteht.
 
 </details>
 
