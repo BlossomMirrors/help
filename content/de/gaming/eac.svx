@@ -18,32 +18,39 @@ Fortnite und andere Spiele mit Easy Anti-Cheat starten auf BlossomOS nur, wenn d
 - **Secure Boot** muss in deinen Firmware-Einstellungen eingeschaltet sein.
 - **TPM 2.0** muss eingeschaltet sein (fTPM bei AMD, PTT bei Intel).
 - **IOMMU** muss eingeschaltet sein (AMD-Vi bei AMD, VT-d bei Intel).
+- **OS Type** muss auf **Windows UEFI mode** stehen, nicht auf **Other OS**, falls deine Firmware diese Einstellung hat. Mit **Other OS** schlägt `lockdown=integrity` fehl.
 
 > [!NOTE]
 > **Auf einem Mac?**
 > Macs nutzen den BlossomOS-Kernel für Tastatur, Touch Bar und WLAN. Easy Anti-Cheat akzeptiert ihn nicht, deshalb läuft Fortnite auf einem Mac nicht.
 
-> [!WARNING]
-> **Ältere NVIDIA-Karten (GTX 900 und GTX 10) werden nicht unterstützt**
-> Universal Blue hat keinen Treiber für diese Karten, deshalb baut BlossomOS ein eigenes Treibermodul dafür. Easy Anti-Cheat akzeptiert keine eigenen Kernelmodule, deshalb läuft Fortnite mit diesen Karten nicht.
-
 ## 1. Zum neuen Image wechseln
 
-Öffne ein Terminal und nimm den Befehl für deine Grafikkarte:
-
-```sh
-# AMD- oder Intel-Grafik
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
-
-# NVIDIA RTX 20 oder neuer, GTX 16
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
-```
+Öffne ein Terminal und führe den Befehl für deine Grafikkarte aus.
 
 Nimm `blossomos-integrity switch`, nicht `bootc switch` oder `rpm-ostree rebase`. Es prüft die Signatur des Images und hält dein System auf einem signaturgeprüften Image. Mit einem einfachen `bootc switch` folgt dein System stattdessen einem ungeprüften Image: Der Integritätsmodus verweigert den Start, und die Lizenzprüfung kann deinen Computer nicht verifizieren.
 
 > [!WARNING]
 > **Das sind Entwicklungsversionen**
 > `latest`-Images werden aus Paketen gebaut, die noch in Entwicklung sind. Wechsle zurück zum normalen Image, sobald das Release da ist (siehe [Nach dem Release](#nach-dem-release)).
+
+### AMD- oder Intel-Grafik
+
+```sh
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
+```
+
+### NVIDIA-Grafik
+
+Für RTX 20 oder neuer und GTX 16:
+
+```sh
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
+```
+
+> [!WARNING]
+> **Ältere NVIDIA-Karten (GTX 900 und GTX 10) werden nicht unterstützt**
+> Universal Blue hat keinen Treiber für diese Karten, deshalb baut BlossomOS ein eigenes Treibermodul dafür. Easy Anti-Cheat akzeptiert keine eigenen Kernelmodule, deshalb läuft Fortnite mit diesen Karten nicht.
 
 ## 2. Den Universal-Blue-Schlüssel registrieren
 
@@ -97,13 +104,17 @@ Starte Fortnite über den Launcher von Epic selbst, nicht über [Heroic](/help/g
 
 ## Nach dem Release
 
-Sobald die neuen Images veröffentlicht sind, wechselst du zurück zum normalen Image, wieder mit dem Befehl für deine Grafikkarte:
+Sobald die neuen Images veröffentlicht sind, wechselst du zurück zum normalen Image, wieder mit dem Befehl für deine Grafikkarte.
+
+### AMD- oder Intel-Grafik
 
 ```sh
-# AMD- oder Intel-Grafik
 sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main
+```
 
-# NVIDIA RTX 20 oder neuer, GTX 16
+### NVIDIA-Grafik
+
+```sh
 sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main-nvidia
 ```
 
@@ -149,6 +160,13 @@ adjust secureboot unenroll-extra
 ```
 
 Starte neu. Wähle im MOK Manager **Delete MOK**, dann **Continue** und **Yes**, und gib das Passwort `blossomos` ein.
+
+</details>
+
+<details>
+<summary>Die Prüfung meldet Lockdown, obwohl lockdown=integrity gesetzt ist</summary>
+
+Bei manchen Mainboards steht die Firmware-Einstellung **OS Type** auf **Other OS**. Starte in deine Firmware-Einstellungen, stell sie auf **Windows UEFI mode** und lass **Secure Boot** eingeschaltet. Führe dann `adjust anticheat eac-check` erneut aus.
 
 </details>
 
