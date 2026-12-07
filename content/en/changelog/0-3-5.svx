@@ -1,0 +1,137 @@
+---
+title: 0.3.5
+---
+# BlossomOS 0.3.5
+
+BlossomOS 0.3.5 moves to Fedora 45 and to the Universal Blue kernel, and every update from now on is checked against BlossomOS' signature. It's also the first changelog since [Alpha 2](/help/changelog/alpha-2), so you'll find everything that shipped in the 0.3 releases before it [further down](#also-new-since-alpha-2).
+
+## Before you update
+
+> [!IMPORTANT]
+> **Enroll the Universal Blue key before you install this update**
+> With 0.3.5, BlossomOS starts the Universal Blue kernel instead of its own, and Universal Blue's key signs it. With Secure Boot turned on, your PC only starts that kernel once you've enrolled the key. Do the steps below while you're still on 0.3.4. If Secure Boot is turned off, you can skip them.
+
+### 1. Enroll the key
+
+Open a terminal and run:
+
+```sh
+adjust secureboot enroll-ublue
+```
+
+`mokutil` asks for a password twice. Enter `blossomos`. You only need it once, in the next step.
+
+### 2. Reboot and confirm the key
+
+Reboot. A blue screen called **MOK manager** appears:
+
+1. Choose **Enroll MOK**.
+2. Choose **Continue**, then **Yes**.
+3. Enter the password `blossomos`.
+4. Choose **Reboot**.
+
+### 3. Install the update
+
+Install 0.3.5 as usual in **System Settings → Software Update** and restart.
+
+If your PC doesn't start after the update, the key isn't enrolled yet. Restart, choose the previous entry in the boot menu to start 0.3.4, then do steps 1 and 2 and restart again.
+
+> [!NOTE]
+> **Older NVIDIA cards (GTX 900 and GTX 10 series)**
+> Your image also starts the Universal Blue kernel now, so enroll the key as well. The BlossomOS key stays enrolled, because the driver for these cards is still built and signed by BlossomOS.
+
+### On a Mac
+
+Macs keep the BlossomOS kernel with its keyboard, Touch Bar and WiFi patches. It now lives in its own image, called **custom**. Instead of enrolling the Universal Blue key, open a terminal and switch to it:
+
+```sh
+sudo bootc switch registry.blossomos.org/blossom/image:main-custom
+```
+
+Then restart. The BlossomOS key is already enrolled on your Mac, so there's nothing else to do.
+
+### Your system moves to a signed image
+
+Until now, BlossomOS installs downloaded their updates without checking who made them. With 0.3.5, every BlossomOS image is signed, and your system moves over to the signed one by itself: about 10 minutes after you first start 0.3.5, it verifies the signature and prepares a switch to the same image, now signature-checked. It shows up as a pending update and takes effect the next time you restart. You don't need to do anything.
+
+From then on, every update has to carry a valid BlossomOS signature, or it won't be installed. To see where your system stands, run:
+
+```sh
+adjust integrity check
+```
+
+## What's new in 0.3.5
+
+### 1. Fedora 45 and the Universal Blue kernel
+BlossomOS is now based on Fedora 45 and starts the Universal Blue kernel with Universal Blue's precompiled, signed drivers, like Bazzite does:
+
+- **Fedora 45 base:** All BlossomOS packages have been rebuilt for Fedora 45.
+- **Universal Blue kernel and drivers:** Every image except custom uses Universal Blue's build of Fedora's kernel and its NVIDIA, Xbox controller, OpenRazer and other drivers, all signed with Universal Blue's key.
+- **Easy Anti-Cheat:** Because the kernel and drivers are signed with a key Epic trusts, games with Easy Anti-Cheat, such as Fortnite, can now run on BlossomOS. See the [Easy Anti-Cheat guide](/help/gaming/eac) for the few settings they need. `adjust anticheat eac-check` checks them for you, and `adjust secureboot unenroll-extra` removes keys Easy Anti-Cheat doesn't recognize.
+- **virt-manager included:** Virtual machines with virt-manager are now part of every image.
+- **Better in a virtual machine:** When BlossomOS runs in a VM, the clipboard is shared with the host, the host can shut it down cleanly, and the host's shared folder shows up for you.
+
+### 2. Macs with the custom image
+The new custom image ships the BlossomOS kernel with patches for Apple hardware:
+
+- **Apple T2 Touch Bar:** The Touch Bar works, with media, volume and brightness controls and a battery indicator, drawn with Tabler icons.
+- **Keyboard:** The built-in keyboard on T2 MacBooks works out of the box.
+- **WiFi:** WiFi works on the 2020 MacBook Pro, and Broadcom BCM43602 cards connect more reliably.
+- **Installer for Macs:** The ISO has a custom variant that runs on these Macs and installs the custom image.
+
+### 3. Security and integrity
+BlossomOS can now prove that it's running an unmodified, signed system:
+
+- **Signed images:** Every image is signed, and updates and image switches are only installed with a valid signature.
+- **Integrity mode:** With `adjust integrity on`, BlossomOS refuses to start a system that's unsigned, unlocked or has layered packages. It's on by default for new installs and off for existing ones.
+- **Measured boot:** The booted image, its signature and the state of `/usr` are recorded in the TPM, so software such as anti-cheat can check them.
+- **Sealed system files:** `/usr` can be sealed per device with fs-verity, so changes to system files are detected.
+- **ufw firewall:** BlossomOS now uses ufw as its firewall, turned on with BlossomOS' default rules.
+- **New license check:** Licenses are checked through your PC's TPM instead of its serial number, and the hourly license check is gone. **Help & Support** in System Settings shows the result.
+
+### 4. Recovery and factory reset
+- **Recovery mode:** A recovery system that starts from the boot menu and helps you repair BlossomOS.
+- **Factory reset:** Reset your PC to how it came: it removes every user with their files, apps and settings, and starts the setup as on a new computer. Progress is shown on the boot screen.
+- **Snapshots of your files:** Automatic and manual snapshots of your home folder, with a new **Snapshots** app and restoring earlier versions right from Dolphin. Caches and other files you don't need back are left out of the snapshots.
+- **Remote help:** `upterm` lets you share a terminal with someone who's helping you, also from recovery mode.
+
+### 5. Updates
+- **Peer-to-peer updates:** PCs on the same network share system updates with each other, like Steam does with game downloads. You can turn it off in **System Settings → Software Update**.
+- **Software Update in the background:** Updates keep downloading after you close System Settings, show their progress in a notification, and can be cancelled from there. Once an update is ready, you're offered a restart instead of a second install.
+- **Firmware updates:** A new **Firmware** page in System Settings updates the firmware of your devices through fwupd and LVFS.
+
+### 6. New in System Settings
+- **Drives:** See every drive with its health, erase a drive, mount it automatically, and choose which Flatpak apps may use it.
+- **Encryption:** Let the TPM unlock your encrypted disk when your PC starts, turn it off or set it up again.
+
+### 7. Desktop and apps
+- **3D emoji:** Emoji now use a 3D emoji font.
+- **More languages:** Fonts for Chinese, Japanese, Korean and other scripts are included.
+- **Apps you're using survive low memory:** When memory runs out, BlossomOS closes background apps first instead of the game or browser you're using.
+- **Full-disk protection:** BlossomOS keeps some disk space in reserve and warns you before the disk fills up, so a full disk can't keep your PC from starting.
+- **Graphics card changes:** When you swap your graphics card, BlossomOS tells you and offers to switch to the matching image.
+- **Boot messages:** Messages stay on the boot screen while BlossomOS starts, for example during a factory reset.
+- **Arc Store:** AppImages open with Arc by default, apps installed from browsers open correctly, distrobox packages no longer overwrite system libraries, and the window remembers its size and position.
+- **Smoother startup:** Long-running services no longer hold up booting.
+- **Patched system components:** BlossomOS now ships its own patched builds of Plasma Setup and the desktop portal.
+
+### 8. Known issues
+- **Input method settings:** The settings page for fcitx5 isn't included while Fedora 45 builds it against an older Plasma library. fcitx5 itself works.
+- **Easy Anti-Cheat on Macs and older NVIDIA cards:** Easy Anti-Cheat doesn't accept the BlossomOS kernel or BlossomOS' driver for GTX 900 and GTX 10 series cards yet, so these games don't run there.
+
+## Also new since Alpha 2
+
+These changes shipped in the 0.3 releases before 0.3.5:
+
+- **Image for older NVIDIA cards:** A separate image with the driver for GTX 900 and GTX 10 series cards.
+- **New boot animation:** A new BlossomOS Plymouth theme, with the version and image shown on the boot screen.
+- **New Secure Boot key:** BlossomOS' key was replaced. The enrollment password is `blossomos`.
+- **Help & Support:** The first version of the Help & Support page in System Settings.
+- **Better memory handling:** MGLRU working-set protection keeps the desktop responsive under memory pressure, and games get priority on the graphics memory of AMD cards.
+- **Standby fixes:** PCs with known AM4 and AM5 boards no longer wake up from standby on their own.
+- **WiFi fixes:** Fewer connection drops with ath9k cards.
+- **Captive portals:** Login pages of WiFi networks in hotels or trains are detected reliably.
+- **Hardware support:** GoXLR, Playdate, ModRetro Chromatic, Work Louder keyboards and the Blackmagic Design USB license dongle work out of the box.
+- **Flatpak apps:** Kamoso and ISO Image Writer are now Flatpaks, BlossomUI styles Flatpak apps correctly, Flatpak remote keys are refreshed automatically, and Signal no longer shows a confusing message on first start.
+- **Snapshots in Dolphin:** Earlier versions of your files show up in Dolphin.
+- **Waydroid:** Fixed.

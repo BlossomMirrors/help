@@ -1,0 +1,137 @@
+---
+title: 0.3.5
+---
+# BlossomOS 0.3.5
+
+BlossomOS 0.3.5 wechselt auf Fedora 45 und den Universal-Blue-Kernel, und ab jetzt wird jedes Update gegen die Signatur von BlossomOS geprüft. Es ist außerdem die erste Übersicht der Neuerungen seit [Alpha 2](/help/changelog/alpha-2). Was in den 0.3-Releases davor dazugekommen ist, findest du [weiter unten](#auch-neu-seit-alpha-2).
+
+## Bevor du aktualisierst
+
+> [!IMPORTANT]
+> **Registriere den Universal-Blue-Schlüssel, bevor du dieses Update installierst**
+> Mit 0.3.5 startet BlossomOS den Universal-Blue-Kernel statt seines eigenen, und der ist mit dem Schlüssel von Universal Blue signiert. Wenn Secure Boot an ist, startet dein PC diesen Kernel erst, wenn du den Schlüssel registriert hast. Mach die folgenden Schritte deshalb, solange du noch auf 0.3.4 bist. Wenn Secure Boot aus ist, kannst du sie überspringen.
+
+### 1. Den Schlüssel registrieren
+
+Öffne ein Terminal und führe aus:
+
+```sh
+adjust secureboot enroll-ublue
+```
+
+`mokutil` fragt zweimal nach einem Passwort. Gib `blossomos` ein. Du brauchst es nur einmal, im nächsten Schritt.
+
+### 2. Neu starten und den Schlüssel bestätigen
+
+Starte neu. Ein blauer Bildschirm namens **MOK Manager** erscheint:
+
+1. Wähle **Enroll MOK**.
+2. Wähle **Continue**, dann **Yes**.
+3. Gib das Passwort `blossomos` ein.
+4. Wähle **Reboot**.
+
+### 3. Das Update installieren
+
+Installiere 0.3.5 wie gewohnt unter **Systemeinstellungen → Softwareaktualisierungen** und starte neu.
+
+Wenn dein PC nach dem Update nicht startet, ist der Schlüssel noch nicht registriert. Starte neu, wähle im Bootmenü den vorherigen Eintrag, um 0.3.4 zu starten, mach dann die Schritte 1 und 2 und starte noch einmal neu.
+
+> [!NOTE]
+> **Ältere NVIDIA-Karten (GTX 900 und GTX 10)**
+> Auch dein Image startet jetzt den Universal-Blue-Kernel, registriere den Schlüssel also ebenfalls. Der BlossomOS-Schlüssel bleibt registriert, weil der Treiber für diese Karten weiterhin von BlossomOS gebaut und signiert wird.
+
+### Auf einem Mac
+
+Macs behalten den BlossomOS-Kernel mit seinen Patches für Tastatur, Touch Bar und WLAN. Er steckt jetzt in einem eigenen Image namens **custom**. Statt den Universal-Blue-Schlüssel zu registrieren, öffne ein Terminal und wechsle darauf:
+
+```sh
+sudo bootc switch registry.blossomos.org/blossom/image:main-custom
+```
+
+Starte danach neu. Der BlossomOS-Schlüssel ist auf deinem Mac schon registriert, du musst also nichts weiter tun.
+
+### Dein System wechselt auf ein signiertes Image
+
+Bisher haben BlossomOS-Installationen ihre Updates heruntergeladen, ohne zu prüfen, von wem sie stammen. Mit 0.3.5 ist jedes BlossomOS-Image signiert, und dein System wechselt von selbst auf das signierte: Etwa 10 Minuten nach dem ersten Start von 0.3.5 prüft es die Signatur und bereitet einen Wechsel auf dasselbe Image vor, jetzt mit Signaturprüfung. Das erscheint als ausstehendes Update und wird beim nächsten Neustart aktiv. Du musst nichts tun.
+
+Ab dann wird jedes Update nur noch mit einer gültigen BlossomOS-Signatur installiert. Wie es um dein System steht, siehst du mit:
+
+```sh
+adjust integrity check
+```
+
+## Neu in 0.3.5
+
+### 1. Fedora 45 und der Universal-Blue-Kernel
+BlossomOS basiert jetzt auf Fedora 45 und startet den Universal-Blue-Kernel mit den vorkompilierten, signierten Treibern von Universal Blue, so wie Bazzite:
+
+- **Fedora 45 als Basis:** Alle BlossomOS-Pakete wurden für Fedora 45 neu gebaut.
+- **Kernel und Treiber von Universal Blue:** Jedes Image außer custom nutzt Universal Blues Build des Fedora-Kernels und seine Treiber für NVIDIA, Xbox-Controller, OpenRazer und mehr, alle mit dem Schlüssel von Universal Blue signiert.
+- **Easy Anti-Cheat:** Weil Kernel und Treiber mit einem Schlüssel signiert sind, dem Epic vertraut, laufen Spiele mit Easy Anti-Cheat wie Fortnite jetzt auf BlossomOS. Welche Einstellungen sie brauchen, steht in der [Anleitung zu Easy Anti-Cheat](/help/gaming/eac). `adjust anticheat eac-check` prüft sie für dich, und `adjust secureboot unenroll-extra` entfernt Schlüssel, die Easy Anti-Cheat nicht kennt.
+- **virt-manager dabei:** Virtuelle Maschinen mit virt-manager sind jetzt in jedem Image enthalten.
+- **Besser in einer virtuellen Maschine:** Läuft BlossomOS in einer VM, teilt es die Zwischenablage mit dem Host, lässt sich vom Host sauber herunterfahren und zeigt dir den freigegebenen Ordner des Hosts an.
+
+### 2. Macs mit dem custom-Image
+Das neue custom-Image enthält den BlossomOS-Kernel mit Patches für Apple-Hardware:
+
+- **Apple T2 Touch Bar:** Die Touch Bar funktioniert, mit Medien-, Lautstärke- und Helligkeitstasten und einer Akkuanzeige, gezeichnet mit Tabler-Icons.
+- **Tastatur:** Die eingebaute Tastatur von T2-MacBooks funktioniert ohne Einrichtung.
+- **WLAN:** WLAN funktioniert auf dem MacBook Pro von 2020, und Broadcom-BCM43602-Karten verbinden sich zuverlässiger.
+- **Installer für Macs:** Die ISO gibt es als custom-Variante, die auf diesen Macs läuft und das custom-Image installiert.
+
+### 3. Sicherheit und Integrität
+BlossomOS kann jetzt nachweisen, dass es ein unverändertes, signiertes System ausführt:
+
+- **Signierte Images:** Jedes Image ist signiert, und Updates und Image-Wechsel werden nur mit gültiger Signatur installiert.
+- **Integritätsmodus:** Mit `adjust integrity on` startet BlossomOS kein System, das unsigniert oder entsperrt ist oder überlagerte Pakete hat. Bei neuen Installationen ist er standardmäßig an, bei bestehenden aus.
+- **Gemessener Start:** Das gestartete Image, seine Signatur und der Zustand von `/usr` werden im TPM festgehalten, damit Software wie Anti-Cheat sie prüfen kann.
+- **Versiegelte Systemdateien:** `/usr` lässt sich pro Gerät mit fs-verity versiegeln, sodass Änderungen an Systemdateien auffallen.
+- **ufw als Firewall:** BlossomOS nutzt jetzt ufw als Firewall, eingeschaltet mit den Standardregeln von BlossomOS.
+- **Neue Lizenzprüfung:** Lizenzen werden über das TPM deines PCs statt über seine Seriennummer geprüft, und die stündliche Lizenzprüfung entfällt. **Hilfe & Support** in den Systemeinstellungen zeigt das Ergebnis an.
+
+### 4. Wiederherstellung und Zurücksetzen
+- **Wiederherstellungsmodus:** Ein Wiederherstellungssystem, das aus dem Bootmenü startet und dir hilft, BlossomOS zu reparieren.
+- **Auf Werkseinstellungen zurücksetzen:** Setz deinen PC auf den Auslieferungszustand zurück: Jeder Benutzer wird mit seinen Dateien, Apps und Einstellungen entfernt, und die Einrichtung startet wie auf einem neuen Computer. Der Fortschritt erscheint auf dem Startbildschirm.
+- **Snapshots deiner Dateien:** Automatische und manuelle Snapshots deines Persönlichen Ordners, mit der neuen App **Snapshots** und dem Wiederherstellen älterer Versionen direkt in Dolphin. Caches und andere Dateien, die du nicht zurückbrauchst, bleiben außen vor.
+- **Hilfe aus der Ferne:** Mit `upterm` teilst du ein Terminal mit jemandem, der dir hilft, auch im Wiederherstellungsmodus.
+
+### 5. Updates
+- **Peer-to-Peer-Updates:** PCs im selben Netzwerk teilen Systemupdates untereinander, so wie Steam es mit Spiele-Downloads macht. Ausschalten kannst du das unter **Systemeinstellungen → Softwareaktualisierungen**.
+- **Softwareaktualisierung im Hintergrund:** Updates laden weiter, auch wenn du die Systemeinstellungen schließt, zeigen ihren Fortschritt in einer Benachrichtigung und lassen sich dort abbrechen. Ist ein Update fertig, bekommst du einen Neustart angeboten statt einer zweiten Installation.
+- **Firmware-Updates:** Eine neue Seite **Firmware** in den Systemeinstellungen aktualisiert die Firmware deiner Geräte über fwupd und LVFS.
+
+### 6. Neu in den Systemeinstellungen
+- **Laufwerke:** Sieh jedes Laufwerk mit seinem Zustand, lösche ein Laufwerk, binde es automatisch ein und wähle aus, welche Flatpak-Apps es nutzen dürfen.
+- **Verschlüsselung:** Lass das TPM deine verschlüsselte Festplatte beim Start entsperren, schalte das aus oder richte es neu ein.
+
+### 7. Desktop und Apps
+- **3D-Emoji:** Emoji nutzen jetzt eine 3D-Emoji-Schrift.
+- **Mehr Sprachen:** Schriften für Chinesisch, Japanisch, Koreanisch und weitere Schriftsysteme sind dabei.
+- **Die App, die du nutzt, übersteht knappen Speicher:** Wenn der Arbeitsspeicher ausgeht, beendet BlossomOS zuerst Apps im Hintergrund statt des Spiels oder Browsers, den du gerade nutzt.
+- **Schutz vor voller Festplatte:** BlossomOS hält etwas Speicherplatz in Reserve und warnt dich, bevor die Festplatte voll ist, damit eine volle Festplatte deinen PC nicht am Starten hindert.
+- **Grafikkartenwechsel:** Wenn du deine Grafikkarte tauschst, sagt BlossomOS dir Bescheid und bietet an, auf das passende Image zu wechseln.
+- **Meldungen beim Start:** Meldungen bleiben auf dem Startbildschirm stehen, während BlossomOS startet, zum Beispiel beim Zurücksetzen.
+- **Arc Store:** AppImages öffnen standardmäßig mit Arc, aus dem Browser installierte Apps öffnen richtig, distrobox-Pakete überschreiben keine Systembibliotheken mehr, und das Fenster merkt sich Größe und Position.
+- **Schnellerer Start:** Lang laufende Dienste halten den Systemstart nicht mehr auf.
+- **Gepatchte Systemkomponenten:** BlossomOS liefert jetzt eigene, gepatchte Versionen von Plasma Setup und dem Desktop-Portal aus.
+
+### 8. Bekannte Probleme
+- **Einstellungen der Eingabemethode:** Die Einstellungsseite für fcitx5 fehlt, solange Fedora 45 sie gegen eine ältere Plasma-Bibliothek baut. fcitx5 selbst funktioniert.
+- **Easy Anti-Cheat auf Macs und älteren NVIDIA-Karten:** Easy Anti-Cheat akzeptiert den BlossomOS-Kernel und den BlossomOS-Treiber für Karten der GTX 900 und GTX 10 noch nicht, deshalb laufen diese Spiele dort nicht.
+
+## Auch neu seit Alpha 2
+
+Diese Änderungen sind in den 0.3-Releases vor 0.3.5 erschienen:
+
+- **Image für ältere NVIDIA-Karten:** Ein eigenes Image mit dem Treiber für Karten der GTX 900 und GTX 10.
+- **Neue Startanimation:** Ein neues Plymouth-Theme von BlossomOS, mit Version und Image auf dem Startbildschirm.
+- **Neuer Secure-Boot-Schlüssel:** Der Schlüssel von BlossomOS wurde ersetzt. Das Passwort für die Registrierung ist `blossomos`.
+- **Hilfe & Support:** Die erste Version der Seite Hilfe & Support in den Systemeinstellungen.
+- **Besserer Umgang mit Arbeitsspeicher:** Der Working-Set-Schutz von MGLRU hält den Desktop auch bei knappem Speicher flüssig, und Spiele bekommen Vorrang beim Grafikspeicher von AMD-Karten.
+- **Standby-Fixes:** PCs mit bekannten AM4- und AM5-Boards wachen nicht mehr von selbst aus dem Standby auf.
+- **WLAN-Fixes:** Weniger Verbindungsabbrüche mit ath9k-Karten.
+- **Captive Portals:** Anmeldeseiten von WLANs in Hotels oder Zügen werden zuverlässig erkannt.
+- **Hardware-Unterstützung:** GoXLR, Playdate, ModRetro Chromatic, Tastaturen von Work Louder und der USB-Lizenzdongle von Blackmagic Design funktionieren ohne Einrichtung.
+- **Flatpak-Apps:** Kamoso und ISO Image Writer sind jetzt Flatpaks, BlossomUI gestaltet Flatpak-Apps richtig, die Schlüssel von Flatpak-Remotes werden automatisch erneuert, und Signal zeigt beim ersten Start keine verwirrende Meldung mehr.
+- **Snapshots in Dolphin:** Ältere Versionen deiner Dateien erscheinen in Dolphin.
+- **Waydroid:** Repariert.
