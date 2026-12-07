@@ -9,10 +9,6 @@ image: /covers/games.jpg
 
 Spiele mit Easy Anti-Cheat wie Fortnite starten auf BlossomOS nur, wenn dein System ein paar Sicherheitsanforderungen erfüllt. Dazu gehört, dass der Kernel und jedes Kernelmodul mit einem Schlüssel signiert sind, dem Epic vertraut. Deshalb nutzen BlossomOS-Images den Universal-Blue-Kernel und die Treiber von Universal Blue, alle mit dem Schlüssel von Universal Blue signiert. Wir versuchen, mit Epic Games zusammenzuarbeiten, damit auch der BlossomOS-Kernel signiert wird und Spiele mit Easy Anti-Cheat auch auf Macs laufen.
 
-> [!IMPORTANT]
-> **Bis zum nächsten Release musst du das Image wechseln**
-> Die Images mit dem Universal-Blue-Kernel gibt es im Moment nur als Entwicklungsversion. Bis sie veröffentlicht sind, musst du von Hand wechseln (siehe unten). Nach dem Release bekommst du sie über die normalen Updates.
-
 ## Bevor du anfängst
 
 - **Secure Boot** muss in deinen Firmware-Einstellungen eingeschaltet sein.
@@ -24,29 +20,9 @@ Spiele mit Easy Anti-Cheat wie Fortnite starten auf BlossomOS nur, wenn dein Sys
 > **Auf einem Mac?**
 > Macs nutzen den BlossomOS-Kernel für Tastatur, Touch Bar und WLAN. Easy Anti-Cheat akzeptiert ihn noch nicht, deshalb laufen Spiele mit Easy Anti-Cheat auf einem Mac vorerst nicht.
 
-## 1. Zum neuen Image wechseln
+## 1. Auf BlossomOS 0.3.5 aktualisieren
 
-Öffne ein Terminal und führe den Befehl für deine Grafikkarte aus.
-
-Nimm `blossomos-integrity switch`, nicht `bootc switch` oder `rpm-ostree rebase`. Es prüft die Signatur des Images und hält dein System auf einem signaturgeprüften Image. Mit einem einfachen `bootc switch` folgt dein System stattdessen einem ungeprüften Image: Der Integritätsmodus verweigert den Start, und die Lizenzprüfung kann deinen Computer nicht verifizieren.
-
-> [!WARNING]
-> **Das sind Entwicklungsversionen**
-> `latest`-Images werden aus Paketen gebaut, die noch in Entwicklung sind. Wechsle zurück zum normalen Image, sobald das Release da ist (siehe [Nach dem Release](#nach-dem-release)).
-
-### AMD- oder Intel-Grafik
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
-```
-
-### NVIDIA-Grafik
-
-Für RTX 20 oder neuer und GTX 16:
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
-```
+Seit BlossomOS 0.3.5 nutzen die normalen Images den Kernel und die Treiber von Universal Blue. Wenn du noch auf einer älteren Version bist, registriere zuerst den Universal-Blue-Schlüssel und aktualisiere dann, wie in den [Neuerungen von 0.3.5](/help/changelog/0-3-5#bevor-du-aktualisierst) beschrieben. Wenn du das erledigt hast, mach mit [Schritt 4](#4-dein-system-prüfen) weiter.
 
 > [!WARNING]
 > **Ältere NVIDIA-Karten (GTX 900 und GTX 10) werden nicht unterstützt**
@@ -54,14 +30,13 @@ sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-
 
 ## 2. Den Universal-Blue-Schlüssel registrieren
 
-Der Universal-Blue-Kernel und seine Treiber sind mit dem Schlüssel von Universal Blue signiert. Dein PC startet den Kernel erst, wenn du diesen Schlüssel registriert hast. Mach das deshalb **vor** dem Neustart:
+Der Universal-Blue-Kernel und seine Treiber sind mit dem Schlüssel von Universal Blue signiert. Wenn du mit eingeschaltetem Secure Boot auf 0.3.5 aktualisiert hast, ist er schon registriert. Ansonsten, etwa wenn du Secure Boot erst später eingeschaltet hast, führe aus:
 
 ```sh
-curl -fLo /tmp/akmods-ublue.der https://github.com/ublue-os/akmods/raw/refs/heads/main/certs/public_key.der
-sudo mokutil --import /tmp/akmods-ublue.der
+adjust secureboot enroll-ublue
 ```
 
-`mokutil` fragt zweimal nach einem Passwort. Gib `blossomos` ein. Du brauchst es nur einmal, im nächsten Schritt.
+Das setzt das Passwort `universalblue` für dich. Du brauchst es nur einmal, im nächsten Schritt.
 
 ## 3. Neu starten und den Schlüssel bestätigen
 
@@ -69,10 +44,10 @@ Starte neu. Ein blauer Bildschirm namens **MOK Manager** erscheint:
 
 1. Wähle **Enroll MOK**.
 2. Wähle **Continue**, dann **Yes**.
-3. Gib das Passwort `blossomos` ein.
+3. Gib das Passwort `universalblue` ein.
 4. Wähle **Reboot**.
 
-Dein PC startet jetzt das neue Image.
+Dein PC startet jetzt den Universal-Blue-Kernel mit Secure Boot.
 
 ## 4. Dein System prüfen
 
@@ -102,44 +77,26 @@ Installiere das Spiel über den Store, in dem es verkauft wird. Spiele aus dem E
 3. Starte den **Epic Games Launcher**, melde dich an und installiere das Spiel aus deiner Bibliothek.
 4. Starte das Spiel über den Epic Games Launcher.
 
-## Nach dem Release
-
-Sobald die neuen Images veröffentlicht sind, wechselst du zurück zum normalen Image, wieder mit dem Befehl für deine Grafikkarte.
-
-### AMD- oder Intel-Grafik
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main
-```
-
-### NVIDIA-Grafik
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main-nvidia
-```
-
-Der Universal-Blue-Schlüssel bleibt registriert, Schritt 2 und 3 musst du also nicht wiederholen.
-
 ## Fehlerbehebung
 
 <details>
-<summary>Mein PC startet nach dem Wechsel nicht</summary>
+<summary>Mein PC startet nach dem Update nicht</summary>
 
-Der Universal-Blue-Schlüssel ist noch nicht registriert. Starte neu und wähle im Bootmenü den vorherigen Eintrag, um dein altes Image zu starten. Mach dann [Schritt 2](#2-den-universal-blue-schlüssel-registrieren) und starte erneut neu.
+Der Universal-Blue-Schlüssel ist noch nicht registriert. Starte neu und wähle im Bootmenü den vorherigen Eintrag, um deine vorherige Version zu starten. Mach dann [Schritt 2](#2-den-universal-blue-schlüssel-registrieren) und starte erneut neu.
 
 </details>
 
 <details>
 <summary>„BlossomOS integrity mode is on, and the system about to boot is not an unmodified, signature-verified BlossomOS image“</summary>
 
-Du hast mit `bootc switch` oder `rpm-ostree rebase` gewechselt, deshalb ist das neue Image nicht signaturgeprüft. Starte dein vorheriges Image über das Bootmenü und wechsle dann erneut mit `sudo blossomos-integrity switch` und dem Befehl für deine Grafikkarte aus [Schritt 1](#1-zum-neuen-image-wechseln).
+Du hast mit `bootc switch` oder `rpm-ostree rebase` gewechselt, deshalb ist das neue Image nicht signaturgeprüft. Starte dein vorheriges Image über das Bootmenü und wechsle dann erneut mit `sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main`, oder `image:main-nvidia` mit einer NVIDIA-Karte.
 
 </details>
 
 <details>
 <summary>Der MOK Manager ist nicht erschienen</summary>
 
-Der Schlüssel wurde nicht zur Registrierung vorgemerkt. Starte bei Bedarf dein altes Image über das Bootmenü und mach [Schritt 2](#2-den-universal-blue-schlüssel-registrieren) noch einmal.
+Der Schlüssel wurde nicht zur Registrierung vorgemerkt. Starte bei Bedarf deine vorherige Version über das Bootmenü und mach [Schritt 2](#2-den-universal-blue-schlüssel-registrieren) noch einmal.
 
 </details>
 

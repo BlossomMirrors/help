@@ -9,10 +9,6 @@ image: /covers/games.jpg
 
 Games with Easy Anti-Cheat, such as Fortnite, only start on BlossomOS when your system meets a few security requirements. Among them: the kernel and every kernel module must be signed with a key Epic trusts. That's why BlossomOS images use the Universal Blue kernel and Universal Blue's drivers, all signed with Universal Blue's key. We're trying to work with Epic Games to get the BlossomOS kernel signed as well, so games with Easy Anti-Cheat can run on Macs too.
 
-> [!IMPORTANT]
-> **Until the next release, you'll need to switch images**
-> The images with the Universal Blue kernel are currently only available as development builds. Until they're released, you'll need to switch to one manually (see below). After the release, you'll get them through the normal updates.
-
 ## Before you start
 
 - **Secure Boot** must be turned on in your firmware settings.
@@ -24,29 +20,9 @@ Games with Easy Anti-Cheat, such as Fortnite, only start on BlossomOS when your 
 > **On a Mac?**
 > Macs use the BlossomOS kernel for keyboard, Touch Bar and WiFi support. Easy Anti-Cheat doesn't accept it yet, so games with Easy Anti-Cheat don't run on a Mac for now.
 
-## 1. Switch to the new image
+## 1. Update to BlossomOS 0.3.5
 
-Open a terminal and run the command for your graphics card.
-
-Use `blossomos-integrity switch`, not `bootc switch` or `rpm-ostree rebase`. It checks the image's signature and keeps your system on a signature-verified image. With a plain `bootc switch`, your system tracks an unverified image instead: integrity mode refuses to boot it, and the licensing check can't verify your computer.
-
-> [!WARNING]
-> **These are development builds**
-> `latest` images are built from packages that are still in development. Switch back to the regular image once the release is out (see [After the release](#after-the-release)).
-
-### AMD or Intel graphics
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
-```
-
-### NVIDIA graphics
-
-For RTX 20 series or newer and GTX 16 series:
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
-```
+Since BlossomOS 0.3.5, the regular images use the Universal Blue kernel and drivers. If you're still on an older version, enroll the Universal Blue key first and then update, as described in the [0.3.5 changelog](/help/changelog/0-3-5#before-you-update). If you've done that, continue with [step 4](#4-check-your-system).
 
 > [!WARNING]
 > **Older NVIDIA cards (GTX 900 and GTX 10 series) aren't supported**
@@ -54,14 +30,13 @@ sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-
 
 ## 2. Enroll the Universal Blue key
 
-The Universal Blue kernel and its drivers are signed with Universal Blue's key. Your PC only starts the kernel once you've enrolled that key, so do this **before** you reboot:
+The Universal Blue kernel and its drivers are signed with Universal Blue's key. If you updated to 0.3.5 with Secure Boot turned on, you've already enrolled it. Otherwise, for example if you turned Secure Boot on later, run:
 
 ```sh
-curl -fLo /tmp/akmods-ublue.der https://github.com/ublue-os/akmods/raw/refs/heads/main/certs/public_key.der
-sudo mokutil --import /tmp/akmods-ublue.der
+adjust secureboot enroll-ublue
 ```
 
-`mokutil` asks for a password twice. Enter `blossomos`. You only need it once, in the next step.
+It sets the password `universalblue` for you. You only need it once, in the next step.
 
 ## 3. Reboot and confirm the key
 
@@ -69,10 +44,10 @@ Reboot. A blue screen called **MOK manager** appears:
 
 1. Choose **Enroll MOK**.
 2. Choose **Continue**, then **Yes**.
-3. Enter the password `blossomos`.
+3. Enter the password `universalblue`.
 4. Choose **Reboot**.
 
-Your PC now starts the new image.
+Your PC now starts the Universal Blue kernel with Secure Boot.
 
 ## 4. Check your system
 
@@ -102,44 +77,26 @@ Install the game through the store it's sold in. Games from the Epic Games Store
 3. Start the **Epic Games Launcher**, sign in, and install the game from your library.
 4. Start the game from the Epic Games Launcher.
 
-## After the release
-
-Once the new images are released, switch back to the regular image, again with the command for your graphics card.
-
-### AMD or Intel graphics
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main
-```
-
-### NVIDIA graphics
-
-```sh
-sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main-nvidia
-```
-
-The Universal Blue key stays enrolled, so you don't need to do steps 2 and 3 again.
-
 ## Troubleshooting
 
 <details>
-<summary>My PC doesn't start after the switch</summary>
+<summary>My PC doesn't start after the update</summary>
 
-The Universal Blue key isn't enrolled yet. Restart, and in the boot menu, choose the previous entry to start your old image. Then do [step 2](#2-enroll-the-universal-blue-key) and reboot again.
+The Universal Blue key isn't enrolled yet. Restart, and in the boot menu, choose the previous entry to start your previous version. Then do [step 2](#2-enroll-the-universal-blue-key) and reboot again.
 
 </details>
 
 <details>
 <summary>"BlossomOS integrity mode is on, and the system about to boot is not an unmodified, signature-verified BlossomOS image"</summary>
 
-You switched with `bootc switch` or `rpm-ostree rebase`, so the new image isn't signature-verified. Start your previous image from the boot menu, then switch again with `sudo blossomos-integrity switch` and the command for your graphics card from [step 1](#1-switch-to-the-new-image).
+You switched with `bootc switch` or `rpm-ostree rebase`, so the new image isn't signature-verified. Start your previous image from the boot menu, then switch again with `sudo blossomos-integrity switch registry.blossomos.org/blossom/image:main`, or `image:main-nvidia` with an NVIDIA card.
 
 </details>
 
 <details>
 <summary>The MOK manager didn't appear</summary>
 
-The key wasn't queued for enrollment. Start your old image from the boot menu if needed, and do [step 2](#2-enroll-the-universal-blue-key) again.
+The key wasn't queued for enrollment. Start your previous version from the boot menu if needed, and do [step 2](#2-enroll-the-universal-blue-key) again.
 
 </details>
 
