@@ -17,16 +17,16 @@ To test the new features, you need to switch your system to one of our test imag
 > [!WARNING]
 > **Caution:** Test images may contain unforeseen bugs. Preferably use them on test systems or ensure that your data is backed up. However, a rollback is possible at any time without any problems.
 
-Select the appropriate image for your hardware and perform the switch via `bootc`:
+Select the appropriate image for your hardware and perform the switch with `blossomos-integrity switch`, which checks the image's signature:
 
 ### For Intel / AMD graphics cards:
 ```bash
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest
 ```
 
 ### For NVIDIA graphics cards:
 ```bash
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
 ```
 
 After the switch, simply restart the system to boot into the updated environment:

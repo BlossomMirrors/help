@@ -17,49 +17,55 @@ Um zu sehen, welches Image du gerade benutzt, nimmst du den Befehl `sudo bootc s
 ```
 [koyu@anya] ~
 ❯ sudo bootc status
-● Booted image: registry.blossomos.org/blossom/image-dev:latest-dx
+● Booted image: registry.blossomos.org/blossom/image-dev:latest
         Digest: sha256:ed35e5378263911050ec4caadaf9332def2b16e5b22d7a7854140826beab45a5 (amd64)
-       Version: latest-44.20260629 (2026-06-29T21:36:08Z)
+       Version: latest-45.20261207 (2026-12-07T21:36:08Z)
   /usr overlay: persistent, read/write
 
-  Rollback image: registry.blossomos.org/blossom/image-dev:latest-dx
+  Rollback image: registry.blossomos.org/blossom/image-dev:latest
           Digest: sha256:ed35e5378263911050ec4caadaf9332def2b16e5b22d7a7854140826beab45a5 (amd64)
-         Version: latest-44.20260629 (2026-06-29T21:36:08Z)
+         Version: latest-45.20261207 (2026-12-07T21:36:08Z)
 
 ```
 
 ## Den richtigen Image-Tag finden
 
-Die Image-Tags von BlossomOS setzen sich logisch aus dem jeweiligen **Release-Branch** und optionalen **Erweiterungen** für Entwickler (`-dx`) oder spezielle Hardware (`-nvidia`) zusammen.
+Die Image-Tags von BlossomOS setzen sich aus einem **Release-Branch** und einem optionalen **Hardware-Suffix** zusammen.
 
 ### 1. Die Release-Branches
-* **`latest`**: Der aktuelle Entwicklungszweig. Hier kriegst du die neuesten Änderungen, aber es kann auch mal haken.
-* **`main`**: Das stabile Standard-Release. Das solltest du für den täglichen Einsatz nehmen.
+* **`main`**: Das stabile Release. Das solltest du für den täglichen Einsatz nehmen.
 * **`prerelease`**: Vorschau-Versionen kommender Releases. Ideal, um neue Features vor dem offiziellen Start zu checken.
+* **`latest`**: Der aktuelle Entwicklungszweig. Hier kriegst du die neuesten Änderungen, aber es kann auch mal haken.
 
-### 2. Die Erweiterungen (Suffixe)
-* **Kein Suffix**: Das Standard-Image für Grafik-Hardware von Intel/AMD.
-* **`-dx`**: Aktiviert den Entwicklermodus (enthält zusätzliche SDKs und Tools).
-* **`-nvidia`**: Hier sind die proprietären NVIDIA-Treiber direkt mit an Bord.
-* **`-nvidia-dx`**: Die Kombi aus NVIDIA-Treiber-Support und Entwickler-Tools.
+### 2. Die Hardware-Suffixe
+* **Kein Suffix**: Das Standard-Image für Grafik von Intel und AMD.
+* **`-nvidia`**: Mit dem NVIDIA-Treiber für Karten ab RTX 20 und GTX 16.
+* **`-nvidia-legacy`**: Mit dem NVIDIA-Treiber für ältere Karten der GTX 900 und GTX 10.
+* **`-custom`**: Das Standard-Image mit dem BlossomOS-Kernel statt dem Universal-Blue-Kernel, mit Patches für Apple-T2-Macs (Tastatur, Touch Bar und WLAN). Wird auf Macs installiert.
+
+Jedes Image außer `-custom` startet den Universal-Blue-Kernel, den [Easy Anti-Cheat](/help/gaming/eac) voraussetzt.
 
 ### Übersicht aller verfügbaren Tags
 
-| Release-Branch | Standard (Intel/AMD) | Mit NVIDIA-Treibern |
-| :--- | :--- | :--- |
-| **`main`** (Stabil) | `main` <br> `main-dx` | `main-nvidia` <br> `main-nvidia-dx` |
-| **`latest`** (Bleeding Edge) | `latest` <br> `latest-dx` | `latest-nvidia` <br> `latest-nvidia-dx` |
-| **`prerelease`** (Vorabversion) | `prerelease` <br> `prerelease-dx` | `prerelease-nvidia` <br> `prerelease-nvidia-dx` |
+| Release-Branch | Image | Intel/AMD | NVIDIA | Ältere NVIDIA | Mac |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`main`** (Stabil) | `image` | `main` | `main-nvidia` | `main-nvidia-legacy` | `main-custom` |
+| **`prerelease`** (Vorabversion) | `image` | `prerelease` | `prerelease-nvidia` | `prerelease-nvidia-legacy` | `prerelease-custom` |
+| **`latest`** (Bleeding Edge) | `image-dev` | `latest` | `latest-nvidia` | `latest-nvidia-legacy` | `latest-custom` |
 
 > [!WARNING]
-> Die `latest`- und `prerelease`-Tags gibt es nur beim `image-dev` Image (z.B. registry.blossomos.org/blossom/image-dev:latest)
+> Die `latest`-Tags gibt es nur beim `image-dev` Image (z.B. `registry.blossomos.org/blossom/image-dev:latest`). `main` und `prerelease` liegen beim `image` Image (z.B. `registry.blossomos.org/blossom/image:main`).
 
-## Entwicklermodus
+## Image wechseln
 
-BlossomOS kommt mit einem Entwicklermodus, der dir alle nötigen Tools und Bibliotheken liefert, damit du leichter Apps bauen oder am System selbst basteln kannst. Den aktivierst du über ein Image mit dem `-dx`-Suffix. Später wirst du den Entwicklermodus auch einfach per `adjust`-Befehl an- oder ausschalten können.
+Nimm zum Wechseln `blossomos-integrity switch`, nicht `bootc switch` oder `rpm-ostree rebase`. Es prüft die Signatur des Images und hält dein System auf einem signaturgeprüften Image. Mit einem einfachen `bootc switch` folgt dein System stattdessen einem ungeprüften Image, und der Integritätsmodus verweigert den Start.
 
-Wenn du zum Beispiel auf das unstable Image mit Entwickler-Tools und NVIDIA-Support wechseln willst, kannst du dein System per `bootc` auf den passenden Tag umstellen:
+Wenn du zum Beispiel auf das Entwicklungs-Image mit NVIDIA-Support wechseln willst:
 
 ```bash
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia-dx
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
 ```
+
+## Entwickler-Tools
+
+Ein eigenes Entwickler-Image gibt es nicht mehr. Jedes Image enthält virt-manager für virtuelle Maschinen und distrobox für Container mit anderen Linux-Distributionen, in denen du SDKs und Tools installieren kannst, ohne das System zu verändern.

@@ -17,49 +17,55 @@ To find out which image is currently in use, the `sudo bootc status` command can
 ```
 [koyu@anya] ~
 ❯ sudo bootc status
-● Booted image: registry.blossomos.org/blossom/image-dev:latest-dx
+● Booted image: registry.blossomos.org/blossom/image-dev:latest
         Digest: sha256:ed35e5378263911050ec4caadaf9332def2b16e5b22d7a7854140826beab45a5 (amd64)
-       Version: latest-44.20260629 (2026-06-29T21:36:08Z)
+       Version: latest-45.20261207 (2026-12-07T21:36:08Z)
   /usr overlay: persistent, read/write
 
-  Rollback image: registry.blossomos.org/blossom/image-dev:latest-dx
+  Rollback image: registry.blossomos.org/blossom/image-dev:latest
           Digest: sha256:ed35e5378263911050ec4caadaf9332def2b16e5b22d7a7854140826beab45a5 (amd64)
-         Version: latest-44.20260629 (2026-06-29T21:36:08Z)
+         Version: latest-45.20261207 (2026-12-07T21:36:08Z)
 
 ```
 
 ## Finding the right image tag
 
-BlossomOS image tags are logically composed of the respective **release branch** and optional **extensions** for developers (`-dx`) or specific hardware (`-nvidia`).
+BlossomOS image tags are made of a **release branch** and an optional **hardware suffix**.
 
-### 1. The Release Branches
+### 1. The release branches
+* **`main`**: The stable release. Recommended for everyday use.
+* **`prerelease`**: Previews of upcoming releases. Ideal for testing new features before the official launch.
 * **`latest`**: The current development branch. Contains the latest changes but may be unstable.
-* **`main`**: The stable standard release. Recommended for production use.
-* **`prerelease`**: Preview versions of upcoming releases. Ideal for testing new features before the official launch.
 
-### 2. The Extensions (Suffixes)
-* **No suffix**: The standard image for Intel/AMD graphics hardware.
-* **`-dx`**: Enables developer mode (contains additional SDKs and tools).
-* **`-nvidia`**: Contains the proprietary NVIDIA drivers directly out-of-the-box.
-* **`-nvidia-dx`**: The combination of NVIDIA driver support and developer tools.
+### 2. The hardware suffixes
+* **No suffix**: The standard image for Intel and AMD graphics.
+* **`-nvidia`**: Includes the NVIDIA driver for RTX 20 series or newer and GTX 16 series cards.
+* **`-nvidia-legacy`**: Includes the NVIDIA driver for older GTX 900 and GTX 10 series cards.
+* **`-custom`**: The standard image with the BlossomOS kernel instead of the Universal Blue kernel, with patches for Apple T2 Macs (keyboard, Touch Bar and WiFi). Installed on Macs.
+
+Every image except `-custom` starts the Universal Blue kernel, which is required for [Easy Anti-Cheat](/help/gaming/eac).
 
 ### Overview of all available tags
 
-| Release Branch | Standard (Intel/AMD) | With NVIDIA Drivers |
-| :--- | :--- | :--- |
-| **`main`** (Stable) | `main` <br> `main-dx` | `main-nvidia` <br> `main-nvidia-dx` |
-| **`latest`** (Bleeding Edge) | `latest` <br> `latest-dx` | `latest-nvidia` <br> `latest-nvidia-dx` |
-| **`prerelease`** (Pre-release) | `prerelease` <br> `prerelease-dx` | `prerelease-nvidia` <br> `prerelease-nvidia-dx` |
+| Release branch | Image | Intel/AMD | NVIDIA | Older NVIDIA | Mac |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`main`** (Stable) | `image` | `main` | `main-nvidia` | `main-nvidia-legacy` | `main-custom` |
+| **`prerelease`** (Preview) | `image` | `prerelease` | `prerelease-nvidia` | `prerelease-nvidia-legacy` | `prerelease-custom` |
+| **`latest`** (Bleeding edge) | `image-dev` | `latest` | `latest-nvidia` | `latest-nvidia-legacy` | `latest-custom` |
 
 > [!WARNING]
-> The `latest` and `prerelease` tags are only available on the `image-dev` image (e.g. registry.blossomos.org/blossom/image-dev:latest)
+> The `latest` tags are only available on the `image-dev` image (e.g. `registry.blossomos.org/blossom/image-dev:latest`). `main` and `prerelease` are on the `image` image (e.g. `registry.blossomos.org/blossom/image:main`).
 
-## Developer Mode
+## Switching images
 
-BlossomOS comes with a developer mode that provides all the necessary tools and libraries to facilitate application development and development of the system itself. This can be activated via an image with the `-dx` suffix. In the future, it will be possible to enable or disable developer mode using an `adjust` command.
+Switch with `blossomos-integrity switch`, not `bootc switch` or `rpm-ostree rebase`. It checks the image's signature and keeps your system on a signature-verified image. With a plain `bootc switch`, your system tracks an unverified image instead, which integrity mode refuses to boot.
 
-For example, to switch to the unstable image with developer tools and NVIDIA support, the system can be switched to the corresponding tag via `bootc`:
+For example, to switch to the development image with NVIDIA support:
 
 ```bash
-sudo bootc switch registry.blossomos.org/blossom/image-dev:latest-nvidia-dx
+sudo blossomos-integrity switch registry.blossomos.org/blossom/image-dev:latest-nvidia
 ```
+
+## Developer tools
+
+There's no separate developer image anymore. Every image includes virt-manager for virtual machines and distrobox for containers with other Linux distributions, where you can install SDKs and tools without changing the system.
