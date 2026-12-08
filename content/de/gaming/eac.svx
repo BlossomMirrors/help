@@ -22,7 +22,9 @@ Spiele mit Easy Anti-Cheat wie Fortnite starten auf BlossomOS nur, wenn dein Sys
 
 ## 1. Auf BlossomOS 0.3.5 aktualisieren
 
-Seit BlossomOS 0.3.5 nutzen die normalen Images den Kernel und die Treiber von Universal Blue. Wenn du noch auf einer älteren Version bist, registriere zuerst den Universal-Blue-Schlüssel und aktualisiere dann, wie in den [Neuerungen von 0.3.5](/help/changelog/0-3-5#bevor-du-aktualisierst) beschrieben. Wenn du das erledigt hast, mach mit [Schritt 4](#4-dein-system-prüfen) weiter.
+Spiele mit Easy Anti-Cheat laufen ab BlossomOS 0.3.5, wo die normalen Images den Kernel und die Treiber von Universal Blue nutzen. Deine Version siehst du unter **Systemeinstellungen → Softwareaktualisierungen**.
+
+Wenn du noch auf einer älteren Version bist, registriere zuerst den Universal-Blue-Schlüssel und aktualisiere dann, wie in den [Neuerungen von 0.3.5](/help/changelog/0-3-5#bevor-du-aktualisierst) beschrieben.
 
 > [!WARNING]
 > **Ältere NVIDIA-Karten (GTX 900 und GTX 10) werden nicht unterstützt**
@@ -30,7 +32,9 @@ Seit BlossomOS 0.3.5 nutzen die normalen Images den Kernel und die Treiber von U
 
 ## 2. Den Universal-Blue-Schlüssel registrieren
 
-Der Universal-Blue-Kernel und seine Treiber sind mit dem Schlüssel von Universal Blue signiert. Wenn du mit eingeschaltetem Secure Boot auf 0.3.5 aktualisiert hast, ist er schon registriert. Ansonsten, etwa wenn du Secure Boot erst später eingeschaltet hast, führe aus:
+Der Universal-Blue-Kernel und seine Treiber sind mit dem Schlüssel von Universal Blue signiert. Wenn dein PC BlossomOS schon mit eingeschaltetem Secure Boot startet, ist der Schlüssel registriert: Mach mit [Schritt 4](#4-dein-system-prüfen) weiter.
+
+Wenn Secure Boot noch aus ist, registriere den Schlüssel, bevor du es einschaltest. Führe aus:
 
 ```sh
 adjust secureboot enroll-ublue
@@ -47,7 +51,7 @@ Starte neu. Ein blauer Bildschirm namens **MOK Manager** erscheint:
 3. Gib das Passwort `universalblue` ein.
 4. Wähle **Reboot**.
 
-Dein PC startet jetzt den Universal-Blue-Kernel mit Secure Boot.
+Starte danach in deine Firmware-Einstellungen und schalte **Secure Boot** ein. Dein PC startet jetzt den Universal-Blue-Kernel mit Secure Boot.
 
 ## 4. Dein System prüfen
 

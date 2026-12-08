@@ -22,7 +22,9 @@ Games with Easy Anti-Cheat, such as Fortnite, only start on BlossomOS when your 
 
 ## 1. Update to BlossomOS 0.3.5
 
-Since BlossomOS 0.3.5, the regular images use the Universal Blue kernel and drivers. If you're still on an older version, enroll the Universal Blue key first and then update, as described in the [0.3.5 changelog](/help/changelog/0-3-5#before-you-update). If you've done that, continue with [step 4](#4-check-your-system).
+Games with Easy Anti-Cheat run on BlossomOS 0.3.5 and newer, where the regular images use the Universal Blue kernel and drivers. You can see your version in **System Settings → Software Update**.
+
+If you're still on an older version, enroll the Universal Blue key first and then update, as described in the [0.3.5 changelog](/help/changelog/0-3-5#before-you-update).
 
 > [!WARNING]
 > **Older NVIDIA cards (GTX 900 and GTX 10 series) aren't supported**
@@ -30,7 +32,9 @@ Since BlossomOS 0.3.5, the regular images use the Universal Blue kernel and driv
 
 ## 2. Enroll the Universal Blue key
 
-The Universal Blue kernel and its drivers are signed with Universal Blue's key. If you updated to 0.3.5 with Secure Boot turned on, you've already enrolled it. Otherwise, for example if you turned Secure Boot on later, run:
+The Universal Blue kernel and its drivers are signed with Universal Blue's key. If your PC already starts BlossomOS with Secure Boot turned on, the key is enrolled: continue with [step 4](#4-check-your-system).
+
+If Secure Boot is still turned off, enroll the key before you turn it on. Run:
 
 ```sh
 adjust secureboot enroll-ublue
@@ -47,7 +51,7 @@ Reboot. A blue screen called **MOK manager** appears:
 3. Enter the password `universalblue`.
 4. Choose **Reboot**.
 
-Your PC now starts the Universal Blue kernel with Secure Boot.
+Then restart into your firmware settings and turn on **Secure Boot**. Your PC now starts the Universal Blue kernel with Secure Boot.
 
 ## 4. Check your system
 

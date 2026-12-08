@@ -61,7 +61,7 @@ Beide unterstützen Linux nativ. Laut Epics eigener Dokumentation muss ein Entwi
 > **Linux nicht zu unterstützen ist eine bewusste Entscheidung**
 > Manche Entwickler haben das aktiviert und ihre Spiele funktionieren unter Linux problemlos. Andere nicht, nicht weil es technisch schwierig wäre, sondern weil sie Linux nicht als Priorität sehen, keine zusätzliche Plattform pflegen möchten, oder glauben dass Linux für Anti-Cheat-Zwecke nicht sicher genug ist.
 
-- **[Easy Anti-Cheat](/help/gaming/eac)** - Fortnite und andere Spiele mit EasyAntiCheat haben zusätzliche Sicherheitsanforderungen. Diese Anleitung richtet BlossomOS dafür ein.
+- **[Easy Anti-Cheat](/help/gaming/eac)** - Seit BlossomOS 0.3.5 laufen Fortnite und andere Spiele mit EasyAntiCheat auf BlossomOS. Sie haben zusätzliche Sicherheitsanforderungen, und diese Anleitung richtet BlossomOS dafür ein.
 - **[EasyAntiCheat: Linux, Wine and Proton Support](https://dev.epicgames.com/docs/epic-online-services/trust-and-safety/anti-cheat-interfaces/anti-cheat-interfaces#linux-wine-and-proton-support)** - Epics offizielle Dokumentation erklärt was Entwickler tun müssen, um Linux-Support für EasyAntiCheat zu aktivieren.
 
 ### Kernel-Level Anti-Cheat
