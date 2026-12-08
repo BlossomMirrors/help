@@ -31,9 +31,7 @@ export default defineConfig({
 		sveltekit(),
 		paraglideVitePlugin({
 			project: './project.inlang',
-			outdir: './src/lib/paraglide',
-			emitTsDeclarations: true,
-			strategy: ['cookie', 'preferredLanguage', 'baseLocale']
+			outdir: './src/lib/paraglide'
 		})
 	]
 });
