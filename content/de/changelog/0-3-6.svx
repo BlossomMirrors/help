@@ -13,5 +13,8 @@ BlossomOS 0.3.6 ist ein Bugfix-Release für Macs. Installier es wie gewohnt unte
 - **Easy Anti-Cheat:** Wegen des Passthrough-Modus meldet `adjust anticheat eac-check` auf Macs die IOMMU. Spiele mit Easy Anti-Cheat liefen auf Macs auch vorher nicht.
 - **Touch Bar:** Die Icons der Touch Bar sind mit dünneren Linien gezeichnet, passend zum Rest von BlossomOS.
 
-### 2. BlossomOS Switch für Windows
+### 2. Wiederherstellungsmodus
+- **WLAN im Wiederherstellungsmodus:** WLAN funktioniert im Wiederherstellungsmodus. Das Wiederherstellungssystem wird jetzt auf deinem PC gebaut, mit seiner WLAN-Firmware und seinen Einstellungen.
+
+### 3. BlossomOS Switch für Windows
 - **Backup und WLAN kommen wieder mit:** Switch hat dein Backup, dein WLAN-Netzwerk und seine Zertifikate in einen Teil des neuen Systems geschrieben, den BlossomOS nicht liest, sodass sie nach der Installation fehlten. Jetzt landen sie dort, wo BlossomOS sie findet. Lade Switch neu herunter, um die Korrektur zu bekommen.
