@@ -1,0 +1,17 @@
+---
+title: 0.3.4
+---
+# BlossomOS 0.3.4
+
+BlossomOS 0.3.4 legt die Bezeichnung Alpha ab und bereitet deinen PC auf den Wechsel zum Universal-Blue-Kernel in 0.3.5 vor. Es basiert auf Fedora 44 mit Kernel 7.2.11.
+
+## Neu in 0.3.4
+
+### 1. Keine Alpha mehr
+- **BlossomOS 0.3.4:** BlossomOS nennt sich nicht mehr Alpha, weder in den Systemeinstellungen noch auf dem Startbildschirm.
+
+### 2. Vorbereitung auf 0.3.5
+- **Schlüssel von Universal Blue:** `adjust secureboot enroll-ublue` registriert den Secure-Boot-Schlüssel von Universal Blue, den 0.3.5 braucht, um seinen Kernel bei eingeschaltetem Secure Boot zu starten. Die Schritte stehen bei [0.3.5](/help/changelog/0-3-5).
+
+### 3. Plasma-Updates
+- **Plasma wird nicht mehr zurückgehalten:** BlossomOS legt Plasma beim Bauen der Images nicht mehr auf eine Version fest, sodass neue Plasma-Versionen von Fedora mit dem nächsten Update ankommen.

@@ -1,0 +1,12 @@
+---
+title: 0.3.2
+---
+# BlossomOS 0.3.2
+
+BlossomOS 0.3.2 ist ein kleines Release mit Design-Korrekturen. Es basiert auf Fedora 44 mit Kernel 7.2.
+
+## Neu in 0.3.2
+
+### 1. BlossomUI
+- **Neuer Mauszeiger:** BlossomUI bringt eine eigene Version des Bibata-Mauszeigers mit.
+- **GTK-Apps:** Weitere Korrekturen, damit GTK-Apps wie der Rest von BlossomUI aussehen.

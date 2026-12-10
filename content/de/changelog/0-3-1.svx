@@ -1,0 +1,29 @@
+---
+title: 0.3.1
+---
+# BlossomOS 0.3.1
+
+BlossomOS 0.3.1 bringt ein neues Farbschema für BlossomUI und Korrekturen für den Arc Store und die Softwareaktualisierung. Es basiert auf Fedora 44 mit Kernel 7.2.
+
+## Neu in 0.3.1
+
+### 1. BlossomUI
+- **Neues Farbschema:** BlossomUI hat ein neues Farbschema, und die Markenfarben werden im ganzen System einheitlich genutzt.
+- **Fensterdekorationen:** Farben und Größen der Fensterdekorationen sind korrigiert.
+- **Plasma-Design:** Deckkraft, Abstände und Ränder im Plasma-Design sind korrigiert.
+- **Schaltflächen:** Icons auf primären Schaltflächen werden nach einem Klick nicht mehr schwarz.
+- **GTK-Apps:** GTK-Apps passen besser zum Rest von BlossomUI.
+
+### 2. Arc Store
+- **Links und Dateien:** Links zu Apps in Arc und das Öffnen von Paketdateien mit Arc funktionieren wieder.
+- **Übersetzungen:** Arc erscheint wieder in deiner Sprache.
+- **Distrobox:** Apps über Distrobox zu installieren klappt zuverlässiger.
+- **Software von Drittanbietern:** Arc warnt dich wieder, bevor du Software von außerhalb von BlossomOS installierst, und ein Absturz mit Erweiterungen ist behoben.
+
+### 3. Softwareaktualisierung
+- **Keine Phantom-Updates mehr:** Mit mehr als einem Image auf deinem PC zeigt die Softwareaktualisierung nicht mehr ständig ein Update an.
+- **Fehlgeschlagene Prüfungen:** Erreicht die Update-Prüfung den Server nicht, tut die Softwareaktualisierung nicht mehr so, als wäre nichts installiert.
+- **Scrollen:** Die Seite lässt sich scrollen, wenn ihr Inhalt nicht hineinpasst.
+
+### 4. Weitere Änderungen
+- **Neue Webadresse:** Links in BlossomOS führen zur neuen Website unter blossom.computer.

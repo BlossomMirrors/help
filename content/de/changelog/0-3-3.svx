@@ -1,0 +1,26 @@
+---
+title: 0.3.3
+---
+# BlossomOS 0.3.3
+
+BlossomOS 0.3.3 bringt einen viel schnelleren Arc Store, Updates, die im Hintergrund weiterlaufen, und einen neueren Kernel. Es basiert auf Fedora 44 mit Kernel 7.2.11.
+
+## Neu in 0.3.3
+
+### 1. Arc Store
+- **Viel schneller:** Arc startet und reagiert deutlich schneller und braucht weniger Arbeitsspeicher.
+- **AppImages:** AppImages öffnen sich standardmäßig mit Arc.
+- **Apps aus dem Browser:** Apps, die du aus einem Browser installierst, öffnen sich richtig.
+- **Distrobox:** Distrobox-Pakete überschreiben keine Systembibliotheken mehr, und über Distrobox installierte Apps bekommen immer ihren Eintrag im App-Menü.
+- **Fenster:** Arc merkt sich seine Größe und Position.
+- **Schnellere Dialoge:** Der Dialog zum Öffnen von Paketen von außerhalb von Arc erscheint sofort.
+- **Installierte Flatpaks:** Arc erkennt Flatpaks, die du bereits aus einer beliebigen Quelle installiert hast, nicht nur von Flathub.
+
+### 2. Softwareaktualisierung
+- **Updates im Hintergrund:** Updates laufen in einem Hintergrunddienst und weiter, wenn du die Systemeinstellungen schließt, und der Neustart nach einem Update klappt reibungsloser.
+
+### 3. System
+- **Neuerer Kernel:** BlossomOS startet Kernel 7.2.11.
+- **Über dieses System:** Die Info-Seite ist auf Plasma 6.8 aktualisiert.
+- **Korrekturen am Desktop:** Die Plasma-Patches von BlossomOS lassen sich leichter aktuell halten, und ein Patch, der bei manchen Akkus die Desktop-Oberfläche lahmlegen konnte, ist korrigiert.
+- **Vordergrund-Booster entfernt:** Der Dienst, der die App im Vordergrund bevorzugt hat, ist weg. Der Schutz von MGLRU für die Apps, die du gerade nutzt, bleibt.
