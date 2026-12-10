@@ -8,8 +8,9 @@ BlossomOS 0.3.6 is a bugfix release for Macs. Install it as usual in **System Se
 ## What's new in 0.3.6
 
 ### 1. Macs
-- **WiFi on Broadcom cards:** MacBooks with a Broadcom WiFi card, such as the BCM43602 in the 2016 and 2017 MacBook Pro, no longer get stuck at "Configuring interface" while connecting. The card's firmware stopped responding as soon as it joined a network; BlossomOS now takes the WiFi card out of the IOMMU's address translation and keeps it on for everything else.
-- **USB-C ports:** The USB-C and Thunderbolt ports now work. BlossomOS adds the kernel setting they need on Macs the first time 0.3.6 starts, so they work from the restart after that.
+- **WiFi on Broadcom cards:** MacBooks with a Broadcom WiFi card, such as the BCM43602 in the 2016 and 2017 MacBook Pro, no longer get stuck at "Configuring interface" while connecting. The card's firmware stopped responding as soon as it joined a network because the IOMMU translated its memory access. Macs now run with the IOMMU in passthrough mode. BlossomOS sets this the first time 0.3.6 starts, so WiFi works from the restart after that.
+- **USB-C ports:** The USB-C and Thunderbolt ports now work, also from the restart after the first start of 0.3.6.
+- **Easy Anti-Cheat:** Because of the passthrough mode, `adjust anticheat eac-check` reports the IOMMU on Macs. Games with Easy Anti-Cheat didn't run on Macs before either.
 - **Touch Bar:** The Touch Bar icons are drawn with thinner lines, matching the rest of BlossomOS.
 
 ### 2. BlossomOS Switch for Windows
