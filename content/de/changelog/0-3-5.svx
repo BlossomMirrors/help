@@ -121,7 +121,7 @@ BlossomOS kann jetzt nachweisen, dass es ein unverändertes, signiertes System a
 
 ## Auch neu seit Alpha 2
 
-Diese Änderungen sind in den 0.3-Releases vor 0.3.5 erschienen:
+Diese Änderungen sind in den 0.3-Releases vor 0.3.5 erschienen. Alles aus [0.3.0](/help/changelog/0-3-0) findest du auf einer eigenen Seite.
 
 - **Image für ältere NVIDIA-Karten:** Ein eigenes Image mit dem Treiber für Karten der GTX 900 und GTX 10.
 - **Neue Startanimation:** Ein neues Plymouth-Theme von BlossomOS, mit Version und Image auf dem Startbildschirm.

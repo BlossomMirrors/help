@@ -1,0 +1,63 @@
+---
+title: 0.3.0
+---
+# BlossomOS 0.3.0
+
+BlossomOS 0.3.0, bisher Alpha 3 genannt, bringt einen neuen Installer, ein neues Icon-Theme, einen überarbeiteten Arc Store und viele Korrekturen für alltägliche Hardware. Es basiert auf Fedora 44 mit Kernel 7.2.
+
+## Neu in 0.3.0
+
+### 1. Neuer Installer
+- **Neu gestalteter Installer:** Der Installer hat ein neues Aussehen im BlossomUI-Stil und einen dunklen Modus. Die ISO startet direkt in den Installer statt in einen Live-Desktop.
+- **Einfachere Einrichtung:** Ein neues Partitionierungswerkzeug und eine richtige Netzwerkeinrichtung, sodass du dich direkt im Installer mit dem WLAN verbinden kannst.
+- **ISO für die Netzwerkinstallation:** Eine kleine ISO, die BlossomOS während der Installation herunterlädt, neben der vollständigen ISO.
+- **Installation übers Netzwerk:** BlossomOS lässt sich per PXE über das Netzwerk installieren.
+- **Ehrlicher Fortschritt:** Der Installer zeigt eine klare Fortschrittsanzeige und sagt dir, dass die Installation etwa 20 Minuten dauert.
+
+### 2. BlossomUI
+- **Neues Icon-Theme:** Ganz neue Icons für Apps, Ordner und das System, mit besserem Kontrast.
+- **Karten:** Einstellungen und Dialoge nutzen Karten mit einer klareren Gliederung.
+- **Korrekturen am hellen Theme:** Der Dialog zum Herunterfahren und der Anmeldebildschirm haben im hellen Theme den richtigen Kontrast, und der Anmeldebildschirm nutzt standardmäßig das helle Theme.
+- **Kleinere Ecken:** Fensterränder haben einen kleineren Radius.
+- **Flüssigere Bewegungen:** Animationen ruckeln nicht mehr, und Fortschrittsbalken haben ein neues Aussehen.
+- **Aufgeräumte Leiste:** Die Fensterleiste zeigt keinen Schatten mehr an ihrer Oberkante, wenn sie nicht schwebt, und die Artefakte um unscharfe Flächen sind weg.
+- **Aufgeräumte Systemeinstellungen:** Die fehlerhafte Seite Globales Design und die Kategorie Farben & Designs sind ausgeblendet, weil BlossomUI sich darum kümmert.
+- **Flatpak-Apps in BlossomUI:** Flatpak-Apps übernehmen den BlossomUI-Stil, auch wenn sie nur für dich installiert sind.
+
+### 3. Start und Booten
+- **Neue Startanimation:** Eine neue Startanimation von BlossomOS.
+- **Version auf dem Startbildschirm:** Der Startbildschirm zeigt, welche BlossomOS-Version und welches Image du startest.
+- **Bootmenü nur bei Bedarf:** Das Bootmenü bleibt auf PCs mit nur BlossomOS ausgeblendet und erscheint, wenn ein anderes System wie Windows installiert ist.
+- **Neuer Secure-Boot-Schlüssel:** Der Secure-Boot-Schlüssel von BlossomOS wurde ersetzt.
+- **Willkommen:** Eine Willkommens-App begrüßt dich beim ersten Start.
+
+### 4. Arc Store
+- **Neu gestaltet:** Arc wurde neu geschrieben, mit einer neuen Startseite, Listen, Übersetzungen und schnellerem Laden.
+- **Mehr Apps:** Web-Apps (PWAs) und Lutris-Spiele erscheinen in Arc, und du kannst Listen aus der Community durchstöbern.
+- **Zuverlässiger:** Updates versuchen es von selbst noch einmal, wenn ein Download auf dem Server beschädigt ist, laufende Apps werden vor dem Entfernen geschlossen, und Distrobox-Apps werden richtig installiert.
+- **Sicherer:** Bei Arc eingereichte Apps werden auf Schadsoftware geprüft, und du kannst missbräuchliche Apps melden.
+- **VS Code:** VS Code ist nicht mehr Teil des Entwickler-Images. Installier es stattdessen aus Arc.
+
+### 5. Systemeinstellungen
+- **Hilfe & Support:** Eine neue Seite Hilfe & Support zeigt deine Support-Lizenz und deine Kundennummer.
+- **Über dieses System:** Ändere den Namen deines PCs direkt auf der Info-Seite, die jetzt auch das laufende Image und die Plasma-Version zeigt.
+- **Softwareaktualisierung:** Zeigt die Download-Geschwindigkeit und eine Zusammenfassung der Neuerungen eines Updates, mit einem Link zu den vollständigen Neuerungen.
+- **Online-Konten:** Online-Konten lassen sich in den Systemeinstellungen einrichten.
+
+### 6. Leistung und Hardware
+- **Reaktionsschnell bei wenig Speicher:** Der Arbeitsspeicherschutz von MGLRU hält den Desktop und die App, die du gerade nutzt, reaktionsschnell, wenn der Speicher knapp wird, statt dass systemd-oomd sie schließt. Spiele bekommen bei AMD-Karten Vorrang beim Grafikspeicher.
+- **Image für ältere NVIDIA-Karten:** Ein eigenes Image mit dem Treiber für Karten der GTX-900- und GTX-10-Serie.
+- **Standby:** PCs mit bekannten AM4- und AM5-Boards wachen nicht mehr von selbst aus dem Standby auf.
+- **WLAN:** Weniger Verbindungsabbrüche mit ath9k-Karten und keine Latenzspitzen mehr mit MediaTek-MT7922-Karten.
+- **Captive Portals:** Anmeldeseiten von WLANs in Hotels oder Zügen werden zuverlässig erkannt.
+- **Geräte:** GoXLR, Playdate, ModRetro Chromatic, Geräte von Work Louder und Swiftpoint sowie der USB-Lizenz-Dongle von Blackmagic Design funktionieren ohne Einrichtung.
+
+### 7. Dateien und Apps
+- **Ältere Versionen in Dolphin:** Snapshots deiner Dateien erscheinen in Dolphin, sodass du ältere Versionen zurückholen kannst.
+- **Flatpaks:** Kamoso und ISO Image Writer sind jetzt Flatpaks, und die Schlüssel der Flatpak-Quellen werden automatisch aktualisiert.
+- **Signal:** Signal zeigt beim ersten Start keine verwirrende Meldung mehr.
+- **Waydroid:** Android-Apps mit Waydroid funktionieren wieder.
+- **Dolphin:** Das Standardlayout von Dolphin ist korrigiert.
+
+### 8. Entfernt
+- **Lüftersteuerung für Framework:** fw-fanctrl ist nicht mehr enthalten.

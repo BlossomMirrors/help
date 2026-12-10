@@ -1,0 +1,63 @@
+---
+title: 0.3.0
+---
+# BlossomOS 0.3.0
+
+BlossomOS 0.3.0, previously called Alpha 3, brings a new installer, a new icon theme, a redesigned Arc Store and a lot of fixes for everyday hardware. It's based on Fedora 44 with kernel 7.2.
+
+## What's new in 0.3.0
+
+### 1. New installer
+- **Redesigned installer:** The installer has a new look in BlossomUI style and a dark mode. The ISO boots straight into it instead of a live desktop.
+- **Easier setup:** A new partitioning tool and a proper network setup, so you can connect to WiFi right in the installer.
+- **Network install ISO:** A small ISO that downloads BlossomOS during the install, next to the full ISO.
+- **Network boot:** BlossomOS can be installed over the network with PXE.
+- **Honest progress:** The installer shows one clear progress indicator and tells you the install takes about 20 minutes.
+
+### 2. BlossomUI
+- **New icon theme:** A whole new set of icons for apps, folders and the system, with better contrast.
+- **Cards:** Settings and dialogs use cards with a clearer hierarchy.
+- **Light theme fixes:** The shutdown dialog and the login screen have proper contrast in the light theme, and the login screen uses the light theme by default.
+- **Smaller corners:** Window borders have a smaller radius.
+- **Smoother motion:** Animations no longer jitter, and progress bars have a new look.
+- **Cleaner panel:** The task panel no longer shows a shadow at its top edge when it isn't floating, and the artifacts around blurred surfaces are gone.
+- **Tidier System Settings:** The broken Global Theme page and the Colors & Themes category are hidden, since BlossomUI takes care of them.
+- **Flatpak apps in BlossomUI:** Flatpak apps pick up the BlossomUI style, also when installed just for you.
+
+### 3. Startup and boot
+- **New boot animation:** A new BlossomOS boot animation.
+- **Version on the boot screen:** The boot screen shows which BlossomOS version and image you're starting.
+- **Boot menu only when needed:** The boot menu stays hidden on PCs with only BlossomOS and shows up when another system, such as Windows, is installed.
+- **New Secure Boot key:** BlossomOS' Secure Boot key was replaced.
+- **Welcome:** A welcome app greets you on the first start.
+
+### 4. Arc Store
+- **Redesigned:** Arc was rewritten with a new front page, lists, translations and faster loading.
+- **More apps:** Web apps (PWAs) and Lutris games show up in Arc, and lists made by the community can be browsed.
+- **More reliable:** Updates retry by themselves when a download is broken on the server, running apps are closed before they're removed, and Distrobox apps install correctly.
+- **Safer:** Apps submitted to Arc are scanned for malware, and you can report abusive apps.
+- **VS Code:** VS Code is no longer part of the developer image. Install it from Arc instead.
+
+### 5. System Settings
+- **Help & Support:** A new Help & Support page shows your support license and customer number.
+- **About this System:** Change your PC's name right from the About page, which now also shows the image you're running and the Plasma version.
+- **Software Update:** Shows the download speed and a summary of what's new in an update, with a link to its full changelog.
+- **Online accounts:** Online accounts can be set up in System Settings.
+
+### 6. Performance and hardware
+- **Responsive under memory pressure:** MGLRU working-set protection keeps the desktop and the app you're using responsive when memory runs low, instead of systemd-oomd closing them. Games get priority on the graphics memory of AMD cards.
+- **Image for older NVIDIA cards:** A separate image with the driver for GTX 900 and GTX 10 series cards.
+- **Standby:** PCs with known AM4 and AM5 boards no longer wake up from standby on their own.
+- **WiFi:** Fewer connection drops with ath9k cards and no more latency spikes with MediaTek MT7922 cards.
+- **Captive portals:** Login pages of WiFi networks in hotels or trains are detected reliably.
+- **Devices:** GoXLR, Playdate, ModRetro Chromatic, Work Louder and Swiftpoint devices and the Blackmagic Design USB license dongle work out of the box.
+
+### 7. Files and apps
+- **Earlier versions in Dolphin:** Snapshots of your files show up in Dolphin, so you can bring back earlier versions.
+- **Flatpaks:** Kamoso and ISO Image Writer are now Flatpaks, and Flatpak remote keys are refreshed automatically.
+- **Signal:** Signal no longer shows a confusing message on its first start.
+- **Waydroid:** Android apps with Waydroid work again.
+- **Dolphin:** Dolphin's default layout is fixed.
+
+### 8. Removed
+- **Framework fan control:** fw-fanctrl is no longer included.
