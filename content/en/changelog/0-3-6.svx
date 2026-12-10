@@ -1,0 +1,16 @@
+---
+title: 0.3.6
+---
+# BlossomOS 0.3.6
+
+BlossomOS 0.3.6 is a bugfix release for Macs. Install it as usual in **System Settings → Software Update** and restart.
+
+## What's new in 0.3.6
+
+### 1. Macs
+- **WiFi on Broadcom cards:** MacBooks with a Broadcom WiFi card, such as the BCM43602 in the 2016 and 2017 MacBook Pro, no longer get stuck at "Configuring interface" while connecting. The card's firmware stopped responding as soon as it joined a network; BlossomOS now takes the WiFi card out of the IOMMU's address translation and keeps it on for everything else.
+- **USB-C ports:** The USB-C and Thunderbolt ports now work. BlossomOS adds the kernel setting they need on Macs the first time 0.3.6 starts, so they work from the restart after that.
+- **Touch Bar:** The Touch Bar icons are drawn with thinner lines, matching the rest of BlossomOS.
+
+### 2. BlossomOS Switch for Windows
+- **Your backup and WiFi come along again:** Switch wrote your backup, your WiFi network and its certificates into a part of the new system that BlossomOS doesn't read, so they were missing after the install. They now land where BlossomOS finds them. Download Switch again to get the fix.
