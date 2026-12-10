@@ -3,7 +3,7 @@ title: 0.3.5
 ---
 # BlossomOS 0.3.5
 
-BlossomOS 0.3.5 moves to Fedora 45 and to the Universal Blue kernel, and every update from now on is checked against BlossomOS' signature. It's also the first changelog since [Alpha 2](/help/changelog/alpha-2), so you'll find everything that shipped in the 0.3 releases before it [further down](#also-new-since-alpha-2).
+BlossomOS 0.3.5 moves to Fedora 45 and to the Universal Blue kernel, and every update from now on is checked against BlossomOS' signature.
 
 ## Before you update
 
@@ -111,27 +111,9 @@ BlossomOS can now prove that it's running an unmodified, signed system:
 - **Full-disk protection:** BlossomOS keeps some disk space in reserve and warns you before the disk fills up, so a full disk can't keep your PC from starting.
 - **Graphics card changes:** When you swap your graphics card, BlossomOS tells you and offers to switch to the matching image.
 - **Boot messages:** Messages stay on the boot screen while BlossomOS starts, for example during a factory reset.
-- **Arc Store:** AppImages open with Arc by default, apps installed from browsers open correctly, distrobox packages no longer overwrite system libraries, and the window remembers its size and position.
 - **Smoother startup:** Long-running services no longer hold up booting.
 - **Patched system components:** BlossomOS now ships its own patched builds of Plasma Setup and the desktop portal.
 
 ### 8. Known issues
 - **Input method settings:** The settings page for fcitx5 isn't included while Fedora 45 builds it against an older Plasma library. fcitx5 itself works.
 - **Easy Anti-Cheat on Macs and older NVIDIA cards:** Easy Anti-Cheat doesn't accept the BlossomOS kernel or BlossomOS' driver for GTX 900 and GTX 10 series cards yet, so these games don't run there.
-
-## Also new since Alpha 2
-
-These changes shipped in the 0.3 releases before 0.3.5. For everything in [0.3.0](/help/changelog/0-3-0), see its own page.
-
-- **Image for older NVIDIA cards:** A separate image with the driver for GTX 900 and GTX 10 series cards.
-- **New boot animation:** A new BlossomOS Plymouth theme, with the version and image shown on the boot screen.
-- **New Secure Boot key:** BlossomOS' key was replaced. The enrollment password is `blossomos`.
-- **Help & Support:** The first version of the Help & Support page in System Settings.
-- **Better memory handling:** MGLRU working-set protection keeps the desktop responsive under memory pressure, and games get priority on the graphics memory of AMD cards.
-- **Standby fixes:** PCs with known AM4 and AM5 boards no longer wake up from standby on their own.
-- **WiFi fixes:** Fewer connection drops with ath9k cards.
-- **Captive portals:** Login pages of WiFi networks in hotels or trains are detected reliably.
-- **Hardware support:** GoXLR, Playdate, ModRetro Chromatic, Work Louder keyboards and the Blackmagic Design USB license dongle work out of the box.
-- **Flatpak apps:** Kamoso and ISO Image Writer are now Flatpaks, BlossomUI styles Flatpak apps correctly, Flatpak remote keys are refreshed automatically, and Signal no longer shows a confusing message on first start.
-- **Snapshots in Dolphin:** Earlier versions of your files show up in Dolphin.
-- **Waydroid:** Fixed.

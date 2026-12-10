@@ -15,6 +15,20 @@ const handleMarkdownRedirect: Handle = ({ event, resolve }) => {
 	return resolve(event);
 };
 
+// Pages that moved, so old links keep working
+const movedPages: Record<string, string> = {
+	'changelog/alpha-2': 'changelog/0-2-0'
+};
+
+const handleMovedPages: Handle = ({ event, resolve }) => {
+	const match = event.url.pathname.match(/^(.*\/help\/)(.+?)\/?$/);
+	const target = match && movedPages[match[2]];
+	if (match && target) {
+		redirect(301, `${match[1]}${target}${event.url.search}`);
+	}
+	return resolve(event);
+};
+
 const handleParaglide: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
 		event.request = request;
@@ -27,4 +41,4 @@ const handleParaglide: Handle = ({ event, resolve }) =>
 		});
 	});
 
-export const handle: Handle = sequence(handleMarkdownRedirect, handleParaglide);
+export const handle: Handle = sequence(handleMovedPages, handleMarkdownRedirect, handleParaglide);

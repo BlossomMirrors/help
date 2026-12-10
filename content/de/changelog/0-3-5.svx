@@ -3,7 +3,7 @@ title: 0.3.5
 ---
 # BlossomOS 0.3.5
 
-BlossomOS 0.3.5 wechselt auf Fedora 45 und den Universal-Blue-Kernel, und ab jetzt wird jedes Update gegen die Signatur von BlossomOS geprüft. Es ist außerdem die erste Übersicht der Neuerungen seit [Alpha 2](/help/changelog/alpha-2). Was in den 0.3-Releases davor dazugekommen ist, findest du [weiter unten](#auch-neu-seit-alpha-2).
+BlossomOS 0.3.5 wechselt auf Fedora 45 und den Universal-Blue-Kernel, und ab jetzt wird jedes Update gegen die Signatur von BlossomOS geprüft.
 
 ## Bevor du aktualisierst
 
@@ -111,27 +111,9 @@ BlossomOS kann jetzt nachweisen, dass es ein unverändertes, signiertes System a
 - **Schutz vor voller Festplatte:** BlossomOS hält etwas Speicherplatz in Reserve und warnt dich, bevor die Festplatte voll ist, damit eine volle Festplatte deinen PC nicht am Starten hindert.
 - **Grafikkartenwechsel:** Wenn du deine Grafikkarte tauschst, sagt BlossomOS dir Bescheid und bietet an, auf das passende Image zu wechseln.
 - **Meldungen beim Start:** Meldungen bleiben auf dem Startbildschirm stehen, während BlossomOS startet, zum Beispiel beim Zurücksetzen.
-- **Arc Store:** AppImages öffnen standardmäßig mit Arc, aus dem Browser installierte Apps öffnen richtig, distrobox-Pakete überschreiben keine Systembibliotheken mehr, und das Fenster merkt sich Größe und Position.
 - **Schnellerer Start:** Lang laufende Dienste halten den Systemstart nicht mehr auf.
 - **Gepatchte Systemkomponenten:** BlossomOS liefert jetzt eigene, gepatchte Versionen von Plasma Setup und dem Desktop-Portal aus.
 
 ### 8. Bekannte Probleme
 - **Einstellungen der Eingabemethode:** Die Einstellungsseite für fcitx5 fehlt, solange Fedora 45 sie gegen eine ältere Plasma-Bibliothek baut. fcitx5 selbst funktioniert.
 - **Easy Anti-Cheat auf Macs und älteren NVIDIA-Karten:** Easy Anti-Cheat akzeptiert den BlossomOS-Kernel und den BlossomOS-Treiber für Karten der GTX 900 und GTX 10 noch nicht, deshalb laufen diese Spiele dort nicht.
-
-## Auch neu seit Alpha 2
-
-Diese Änderungen sind in den 0.3-Releases vor 0.3.5 erschienen. Alles aus [0.3.0](/help/changelog/0-3-0) findest du auf einer eigenen Seite.
-
-- **Image für ältere NVIDIA-Karten:** Ein eigenes Image mit dem Treiber für Karten der GTX 900 und GTX 10.
-- **Neue Startanimation:** Ein neues Plymouth-Theme von BlossomOS, mit Version und Image auf dem Startbildschirm.
-- **Neuer Secure-Boot-Schlüssel:** Der Schlüssel von BlossomOS wurde ersetzt. Das Passwort für die Registrierung ist `blossomos`.
-- **Hilfe & Support:** Die erste Version der Seite Hilfe & Support in den Systemeinstellungen.
-- **Besserer Umgang mit Arbeitsspeicher:** Der Working-Set-Schutz von MGLRU hält den Desktop auch bei knappem Speicher flüssig, und Spiele bekommen Vorrang beim Grafikspeicher von AMD-Karten.
-- **Standby-Fixes:** PCs mit bekannten AM4- und AM5-Boards wachen nicht mehr von selbst aus dem Standby auf.
-- **WLAN-Fixes:** Weniger Verbindungsabbrüche mit ath9k-Karten.
-- **Captive Portals:** Anmeldeseiten von WLANs in Hotels oder Zügen werden zuverlässig erkannt.
-- **Hardware-Unterstützung:** GoXLR, Playdate, ModRetro Chromatic, Tastaturen von Work Louder und der USB-Lizenzdongle von Blackmagic Design funktionieren ohne Einrichtung.
-- **Flatpak-Apps:** Kamoso und ISO Image Writer sind jetzt Flatpaks, BlossomUI gestaltet Flatpak-Apps richtig, die Schlüssel von Flatpak-Remotes werden automatisch erneuert, und Signal zeigt beim ersten Start keine verwirrende Meldung mehr.
-- **Snapshots in Dolphin:** Ältere Versionen deiner Dateien erscheinen in Dolphin.
-- **Waydroid:** Repariert.

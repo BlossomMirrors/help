@@ -1,7 +1,9 @@
 ---
-title: Alpha 2
+title: 0.2.0
 ---
-# Alpha 2
+# BlossomOS 0.2.0
+
+BlossomOS 0.2.0 was released as Alpha 2.
 
 ### 1. BlossomUI Alpha 2
 The look of BlossomOS takes a huge leap forward with this release. From the icon set to the window decorations, a lot has been reworked:
