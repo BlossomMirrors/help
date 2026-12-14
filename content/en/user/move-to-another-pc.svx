@@ -1,0 +1,61 @@
+---
+title: Move to Another PC
+description: Take your files, apps and settings to another BlossomOS computer.
+icon: arrow-left-right
+order: 1.5
+image: /covers/sync.jpg
+---
+
+# Move to Another PC
+
+**Move to another PC** takes your things along to another BlossomOS computer: your folders, your apps from Arc Store together with their data, your settings, your panels and widgets, and your Wi-Fi networks. This computer stays as it is, nothing on it is changed or removed. You find it in the app menu.
+
+![Move to another PC with its three choices](/screenshots/move-to-another-pc/home.png)
+
+## What Comes Along
+
+You choose everything before it starts:
+
+- **Folders**: Desktop, Documents, Music, Pictures and Videos, plus any folder you add. Downloads stays behind unless you tick it.
+- **Apps**: installed again from Arc Store on the other computer. With their data they keep your logins, bookmarks and settings.
+- **You**: your name, account picture, computer name, wallpaper, lock screen picture, accent color and light or dark mode.
+- **Desktop**: your panels, widgets and desktop icons as they are, and your settings for the look, mouse and keyboard, shortcuts, energy saving, notifications and windows.
+- **Network and security**: your saved Wi-Fi networks with their passwords, and if you want your SSH keys. Company networks with a sign in stay here.
+
+> [!NOTE]
+> Screen layouts stay behind, the other computer has other screens.
+
+## Send Over the Network
+
+The quickest way, both computers need to be on the same network.
+
+1. On the other computer, go through the setup until it asks whether to bring your files along, then choose **Copy over the network**. It shows a PIN.
+2. On this computer, open **Move to another PC**, choose **Send to another computer** and pick what comes along.
+3. Select the other computer once it shows up and click **Send**.
+
+   ![Looking for the other computer on the network](/screenshots/move-to-another-pc/receiver.png)
+
+4. Type the PIN the other computer shows. Keep both computers on until everything has arrived, the other computer then continues its setup with your things.
+
+> [!TIP]
+> If the other computer doesn't show up, check that both are on the same network. Wi-Fi networks for guests often keep devices apart.
+
+## Back Up to a Drive
+
+Use this when the other computer isn't ready yet or isn't nearby.
+
+1. Open **Move to another PC**, choose **Back up to a drive** and pick what comes along.
+2. Connect a USB stick or an external drive and select it. If it doesn't show up, open it once in Dolphin.
+3. Write down the PIN it shows. Your backup is encrypted with it, without the PIN nobody can open it.
+4. Type the PIN once to make sure your note is right, then wait until the backup is done.
+
+During its setup, the new computer asks whether to bring your files along. Choose **Copy from an external backup**, connect the drive and enter your PIN.
+
+> [!WARNING]
+> Keep the PIN safe. If you lose it, nobody can open the backup, not even BlossomOS.
+
+## Create a USB Stick
+
+Move to another PC also creates a USB stick with the BlossomOS installer, to set up another computer or to reinstall this one. See **[Installing BlossomOS](./install-guide)**.
+
+![Choosing the installer for the USB stick](/screenshots/move-to-another-pc/usb.png)

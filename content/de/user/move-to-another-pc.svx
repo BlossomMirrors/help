@@ -1,0 +1,61 @@
+---
+title: Auf einen anderen PC umziehen
+description: Nimm deine Dateien, Apps und Einstellungen auf einen anderen BlossomOS-Computer mit.
+icon: arrow-left-right
+order: 1.5
+image: /covers/sync.jpg
+---
+
+# Auf einen anderen PC umziehen
+
+**Auf einen anderen PC umziehen** nimmt deine Sachen auf einen anderen BlossomOS-Computer mit: deine Ordner, deine Apps aus dem Arc Store samt ihren Daten, deine Einstellungen, deine Leisten und Widgets und deine WLANs. Dieser Computer bleibt, wie er ist, hier wird nichts geändert oder gelöscht. Du findest es im Anwendungsmenü.
+
+![Auf einen anderen PC umziehen mit seinen drei Möglichkeiten](/screenshots/move-to-another-pc/home_de.png)
+
+## Was mitkommt
+
+Du wählst alles aus, bevor es losgeht:
+
+- **Ordner**: Schreibtisch, Dokumente, Musik, Bilder und Videos und jeden Ordner, den du hinzufügst. Downloads bleibt hier, außer du setzt den Haken.
+- **Apps**: werden auf dem anderen Computer neu aus dem Arc Store installiert. Mit ihren Daten behalten sie deine Anmeldungen, Lesezeichen und Einstellungen.
+- **Du**: dein Name, dein Kontobild, der Computername, das Hintergrundbild, das Bild für den Sperrbildschirm, die Akzentfarbe und der helle oder dunkle Modus.
+- **Arbeitsfläche**: deine Leisten, Widgets und Symbole auf der Arbeitsfläche, wie sie sind, und deine Einstellungen für Aussehen, Maus und Tastatur, Tastenkürzel, Energiesparen, Benachrichtigungen und Fenster.
+- **Netzwerk und Sicherheit**: deine gespeicherten WLANs mit ihren Passwörtern und, wenn du willst, deine SSH-Schlüssel. Firmennetzwerke mit Anmeldung bleiben hier.
+
+> [!NOTE]
+> Die Anordnung deiner Bildschirme bleibt hier, der andere Computer hat andere Bildschirme.
+
+## Über das Netzwerk senden
+
+Der schnellste Weg, beide Computer müssen im selben Netzwerk sein.
+
+1. Geh auf dem anderen Computer durch die Einrichtung, bis er fragt, ob du deine Dateien mitnehmen willst, und wähle **Über das Netzwerk kopieren**. Er zeigt eine PIN.
+2. Öffne auf diesem Computer **Auf einen anderen PC umziehen**, wähle **An einen anderen Computer senden** und such aus, was mitkommt.
+3. Wähle den anderen Computer, sobald er auftaucht, und klicke auf **Senden**.
+
+   ![Suche nach dem anderen Computer im Netzwerk](/screenshots/move-to-another-pc/receiver_de.png)
+
+4. Gib die PIN ein, die der andere Computer zeigt. Lass beide Computer an, bis alles angekommen ist. Der andere Computer macht dann mit deinen Sachen bei seiner Einrichtung weiter.
+
+> [!TIP]
+> Taucht der andere Computer nicht auf, prüfe, ob beide im selben Netzwerk sind. Gäste-WLANs halten Geräte oft voneinander getrennt.
+
+## Backup auf einem Laufwerk erstellen
+
+Nutze das, wenn der andere Computer noch nicht bereit oder nicht in der Nähe ist.
+
+1. Öffne **Auf einen anderen PC umziehen**, wähle **Backup auf einem Laufwerk erstellen** und such aus, was mitkommt.
+2. Schließ einen USB-Stick oder eine externe Festplatte an und wähle sie aus. Taucht sie nicht auf, öffne sie einmal in Dolphin.
+3. Schreib die PIN auf, die angezeigt wird. Dein Backup wird damit verschlüsselt, ohne die PIN kann es niemand öffnen.
+4. Gib die PIN einmal ein, um sicherzugehen, dass dein Zettel stimmt, und warte, bis das Backup fertig ist.
+
+Bei seiner Einrichtung fragt der neue Computer, ob du deine Dateien mitnehmen willst. Wähle **Von externem Backup kopieren**, schließ das Laufwerk an und gib deine PIN ein.
+
+> [!WARNING]
+> Bewahre die PIN gut auf. Wenn du sie verlierst, kann niemand das Backup öffnen, auch nicht BlossomOS.
+
+## USB-Stick erstellen
+
+Auf einen anderen PC umziehen erstellt auch einen USB-Stick mit dem BlossomOS-Installer, um einen anderen Computer einzurichten oder diesen neu zu installieren. Siehe die **[Installationsanleitung](./install-guide)**.
+
+![Den Installer für den USB-Stick auswählen](/screenshots/move-to-another-pc/usb_de.png)

@@ -30,7 +30,7 @@ Download the BlossomOS ISO from [blossom.computer](https://blossom.computer). Pi
 Once downloaded, write the ISO to your USB drive with one of these tools:
 
 - **Etcher (recommended)**: Free, open-source, and available for [Windows, macOS, and Linux](https://etcher.balena.io/).
-- **ISO Image Writer**: BlossomOS's own built-in USB flasher. Use this if you already have a BlossomOS (or other Linux) machine handy and want to create the installer drive without installing anything extra.
+- **Move to another PC**: Built into BlossomOS. Use this if you already have a BlossomOS machine handy. It downloads the right ISO by itself and checks it, so you can skip the download above.
 
 > [!CAUTION]
 > Flashing overwrites everything on the USB drive. Double-check you've selected the right device before continuing.
@@ -47,15 +47,15 @@ Once downloaded, write the ISO to your USB drive with one of these tools:
 > [!IMPORTANT]
 > If you plan to use Ventoy make sure you select the GRUB option when booting the ISO file.
 
-**Using ISO Image Writer:**
+**Using Move to another PC:**
 
-1. Open **ISO Image Writer**, select the BlossomOS ISO, and select your USB drive.
+1. Open **Move to another PC** from the app menu and choose **Create a USB stick**.
+2. Pick the image. The online installer is small and downloads the rest during the installation. The offline installers work without internet, with versions for current and older NVIDIA graphics cards.
 
-   ![ISO Image Writer with the BlossomOS ISO and USB drive selected](/screenshots/install-guide/iso-image-writer.png)
+   ![Move to another PC with the images to choose from](/screenshots/move-to-another-pc/usb.png)
 
-2. Confirm the selection and wait for the process to complete. As the data is synchronised directly to the USB drive, it can be removed immediately.
-
-<OpenInArc id="org.kde.isoimagewriter" />
+3. Plug in your USB drive, select it and click **Create stick**. Confirm that everything on it is erased and enter your password.
+4. Wait while it downloads the image, writes it and reads it back to check it. Once it says your USB stick is ready, you can remove it.
 
 ## Boot the Installer
 

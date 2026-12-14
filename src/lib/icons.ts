@@ -1,5 +1,6 @@
 import type { Component } from 'svelte';
 import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
+import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
 import ArrowRight from '@lucide/svelte/icons/arrow-right';
 import Bell from '@lucide/svelte/icons/bell';
 import BookOpen from '@lucide/svelte/icons/book-open';
@@ -58,6 +59,7 @@ import ShoppingCart from '@lucide/svelte/icons/shopping-cart';
 
 export const icons: Record<string, Component> = {
 	'alert-triangle': AlertTriangle,
+	'arrow-left-right': ArrowLeftRight,
 	'arrow-right': ArrowRight,
 	bell: Bell,
 	'book-open': BookOpen,

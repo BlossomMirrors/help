@@ -44,8 +44,6 @@ Anything here can be removed if you don't need it, and reinstalled again from Ar
 
 <OpenInArc id="org.qbittorrent.qBittorrent" />
 
-<OpenInArc id="org.kde.isoimagewriter" />
-
 ## Remote Desktop
 
 <OpenInArc id="com.rustdesk.RustDesk" />
