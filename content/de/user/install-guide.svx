@@ -30,7 +30,7 @@ Lade die BlossomOS-ISO von [blossom.computer](https://blossom.computer) herunter
 Schreibe die ISO nach dem Download mit einem der folgenden Tools auf deinen USB-Stick:
 
 - **Etcher (empfohlen)**: Kostenlos, quelloffen und für [Windows, macOS und Linux](https://etcher.balena.io/) verfügbar.
-- **Auf einen anderen PC umziehen**: In BlossomOS eingebaut. Nutze es, wenn du bereits ein Gerät mit BlossomOS zur Hand hast. Es lädt die passende ISO selbst herunter und prüft sie, den Download oben kannst du dir also sparen.
+- **Auf einen anderen Computer umziehen**: In BlossomOS eingebaut. Nutze es, wenn du bereits ein Gerät mit BlossomOS zur Hand hast. Es lädt die passende ISO selbst herunter und prüft sie, den Download oben kannst du dir also sparen.
 
 > [!CAUTION]
 > Beim Flashen werden alle Daten auf dem USB-Stick überschrieben. Vergewissere dich, dass du das richtige Gerät ausgewählt hast, bevor du fortfährst.
@@ -47,12 +47,12 @@ Schreibe die ISO nach dem Download mit einem der folgenden Tools auf deinen USB-
 > [!IMPORTANT]
 > Wenn du Ventoy verwenden möchtest, stelle sicher, dass du beim Booten der ISO-Datei die Option „GRUB“ auswählst.
 
-**Mit Auf einen anderen PC umziehen:**
+**Mit Auf einen anderen Computer umziehen:**
 
-1. Öffne **Auf einen anderen PC umziehen** aus dem Anwendungsmenü und wähle **USB Stick erstellen**.
+1. Öffne **Auf einen anderen Computer umziehen** aus dem Anwendungsmenü und wähle **USB Stick erstellen**.
 2. Wähle das Image. Der Online Installer ist klein und lädt den Rest während der Installation herunter. Die Offline Installer funktionieren ohne Internet, es gibt sie auch für aktuelle und ältere NVIDIA-Grafikkarten.
 
-   ![Auf einen anderen PC umziehen mit den Images zur Auswahl](/screenshots/move-to-another-pc/usb_de.png)
+   ![Auf einen anderen Computer umziehen mit den Images zur Auswahl](/screenshots/move-to-another-computer/usb_de.png)
 
 3. Steck deinen USB-Stick ein, wähle ihn aus und klicke auf **Stick erstellen**. Bestätige, dass alles darauf gelöscht wird, und gib dein Passwort ein.
 4. Warte, während das Image heruntergeladen, geschrieben und zur Prüfung zurückgelesen wird. Sobald dein USB-Stick fertig ist, kannst du ihn herausziehen.
