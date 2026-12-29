@@ -1,0 +1,18 @@
+---
+title: 0.3.7
+---
+# BlossomOS 0.3.7
+
+BlossomOS 0.3.7 ist ein Bugfix-Release mit Verbesserungen für die Einrichtung und den Umzug auf einen anderen Computer. Installier es wie gewohnt unter **Systemeinstellungen → Softwareaktualisierungen** und starte neu.
+
+## Neu in 0.3.7
+
+### 1. Sicherheit
+- **Root-Rechte:** Ein Fehler wurde behoben, durch den normale Benutzerkonten Root-Rechte erlangen konnten.
+
+### 2. BlossomOS Umzug
+- **Auf einen anderen Computer umziehen:** Du kannst deine Daten jetzt auf einen anderen Computer mitnehmen oder ein Startmedium für die manuelle Installation von BlossomOS erstellen.
+
+### 3. Einrichtung
+- **Webcam und Profilbilder:** Ein Fehler wurde behoben, durch den die Einrichtung des Computers abstürzen konnte, wenn ein Profilbild mit einer Webcam aufgenommen wurde.
+- **Ladeanzeige:** Ein Fehler wurde behoben, durch den während des Ladens eine leere Leiste angezeigt wurde.

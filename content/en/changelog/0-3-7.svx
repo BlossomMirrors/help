@@ -1,0 +1,18 @@
+---
+title: 0.3.7
+---
+# BlossomOS 0.3.7
+
+BlossomOS 0.3.7 is a bug-fix release with improvements to setup and moving to another computer. Install it as usual via **System Settings → Software Updates**, then restart.
+
+## What’s new in 0.3.7
+
+### 1. Security
+- **Root privileges:** Fixed a bug that allowed standard user accounts to gain root privileges.
+
+### 2. Moving BlossomOS
+- **Moving to another computer:** You can now take your data with you to another computer, or create a bootable drive for manually installing BlossomOS.
+
+### 3. Setup
+- **Webcam and profile pictures:** Fixed a bug that could cause computer setup to crash when taking a profile picture with a webcam.
+- **Loading indicator:** Fixed a bug that caused an empty bar to appear while loading.

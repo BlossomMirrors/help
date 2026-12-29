@@ -5,6 +5,8 @@ description: All new features & changes in BlossomOS.
 
 # The latest new features & changes
 
+## [0.3.7](/help/changelog/0-3-7)
+
 ## [0.3.6](/help/changelog/0-3-6)
 
 ## [0.3.5](/help/changelog/0-3-5)
